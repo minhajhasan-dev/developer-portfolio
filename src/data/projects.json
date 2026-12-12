@@ -1,0 +1,119 @@
+[
+  {
+    "slug": "the-big-bad-wolf",
+    "project_name": "The Big Bad Wolf",
+    "image": "/work/the-big-bad-wolf.webp",
+    "image_alt": "Home page of The Big Bad Wolf, a souvlaki and burger bar website",
+    "live_link": "https://thebigbadwolf.netlify.app/",
+    "type": "Client website",
+    "location": "Cyprus",
+    "description": "A bilingual website for a Greek souvlaki and burger bar with four branches across Cyprus. Visitors find their nearest branch and order through Foody or Wolt.",
+    "features": [
+      "English and Greek versions of every page",
+      "A branch for each of Larnaca, Nicosia, Limassol and Aglantzia, with opening hours",
+      "Ordering links to Foody and Wolt for every branch",
+      "Menu highlights and a section for guest reviews",
+      "Restaurant structured data so each branch can appear properly in Google"
+    ],
+    "technologies_used": [
+      "Astro",
+      "Netlify"
+    ]
+  },
+  {
+    "slug": "guido-the-goose",
+    "project_name": "Guido & The Goose",
+    "image": "/work/guido-the-goose.webp",
+    "image_alt": "Home page of Guido & The Goose, a wood-fired pizzeria website",
+    "live_link": "https://guidoandthegoose.netlify.app/",
+    "type": "Client website",
+    "location": "Nicosia, Cyprus",
+    "description": "A website for a wood-fired Neapolitan pizzeria in Nicosia. Customers browse the menu, build an order and send it straight to the shop on WhatsApp for pickup or delivery.",
+    "features": [
+      "The full menu, with the day's specials on a chalkboard",
+      "An order basket that sends the finished order to the shop on WhatsApp",
+      "A live “open now” status worked out from the opening hours",
+      "English and Greek",
+      "Map, address and Restaurant structured data for local search"
+    ],
+    "technologies_used": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Netlify"
+    ]
+  },
+  {
+    "slug": "medcampconnect",
+    "project_name": "MedCampConnect",
+    "image": "/work/medcampconnect.webp",
+    "image_alt": "MedCampConnect home page, a platform for medical camps",
+    "live_link": "https://medcampconnect-5fdc3.web.app/",
+    "github_link": "https://github.com/minhajhasan-dev/medCampConnect",
+    "type": "Web app",
+    "description": "A platform that connects medical camps with volunteers and participants. Organisers list and manage camps; participants find, join and pay for them.",
+    "features": [
+      "Sign-up and login with Firebase",
+      "Camp listings with search, sorting and a switchable grid layout",
+      "Card payments with Stripe",
+      "Separate dashboards for organisers and participants, with charts",
+      "Feedback from participants after they join a camp"
+    ],
+    "technologies_used": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Stripe",
+      "Firebase"
+    ]
+  },
+  {
+    "slug": "meet-up",
+    "project_name": "Meet Up",
+    "image": "/work/meet-up.webp",
+    "image_alt": "Meet Up video conferencing app on a laptop",
+    "live_link": "https://meetup-d48c4.web.app/",
+    "github_link": "https://github.com/takbirgazi/meetup-client",
+    "type": "Web app",
+    "description": "A video calling app for online meetings in education, healthcare and business, with screen sharing, chat and a shared whiteboard.",
+    "features": [
+      "HD video and audio calls",
+      "Screen sharing and real-time chat",
+      "An interactive whiteboard",
+      "Role-based access for meeting hosts",
+      "To-do lists and meeting history"
+    ],
+    "note": "The source code is hosted on the takbirgazi GitHub account.",
+    "technologies_used": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "ZEGOCLOUD"
+    ]
+  },
+  {
+    "slug": "share-dine",
+    "project_name": "Share Dine",
+    "image": "/work/share-dine.webp",
+    "image_alt": "Share Dine home page, a neighborhood food sharing site",
+    "live_link": "https://share-dine-client.web.app",
+    "github_link": "https://github.com/minhajhasan-dev/share-dine-client",
+    "type": "Web app",
+    "description": "A food-sharing app where neighbours post spare food and others request it, so less food goes to waste.",
+    "features": [
+      "Sign-up and login",
+      "Post food to share with people nearby",
+      "Request food and track your requests",
+      "Manage and delete your own listings",
+      "Search, sorting and a switchable layout"
+    ],
+    "technologies_used": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB"
+    ]
+  }
+]

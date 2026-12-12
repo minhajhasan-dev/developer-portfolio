@@ -1,21 +1,23 @@
-import { GlowCapture } from "@codaworks/react-glow";
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { Toaster } from "react-hot-toast";
-import { RouterProvider } from "react-router-dom";
-import "./index.css";
-import router from "./routes/Routes.jsx";
-import "./utility/custom.css";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import React from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import "./index.css";
+import { routes } from "./routes/Routes.jsx";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const router = createBrowserRouter(routes);
+
+const app = (
   <React.StrictMode>
-    <GlowCapture>
-      <RouterProvider router={router} />
-      <Toaster />
-      <Analytics />
-      <SpeedInsights/>
-    </GlowCapture>
+    <RouterProvider router={router} />
+    <Analytics />
+    <SpeedInsights />
   </React.StrictMode>
 );
+
+const container = document.getElementById("root");
+// Production pages arrive pre-rendered: attach to that HTML.
+// In development the root is empty, so render from scratch.
+if (container.hasChildNodes()) hydrateRoot(container, app);
+else createRoot(container).render(app);

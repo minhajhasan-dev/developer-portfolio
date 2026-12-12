@@ -1,19 +1,20 @@
-import { NavLink } from "react-router-dom";
-import ThemeController from "../components/ThemeController";
+import { Link } from "react-router-dom";
+import useSeo from "../hooks/useSeo";
 
 const ErrorPage = () => {
+  useSeo();
   return (
-    <div
-      data-theme={ThemeController.theme || "dark"}
-      className="flex h-screen items-center justify-center text-2xl"
-    >
-      <p>
-        You are in the wrong place, please go{" "}
-        <NavLink className={"text-blue-400"} to={"/"}>
-          back!
-        </NavLink>
-      </p>
+  <main className="grid min-h-screen place-items-center px-5 text-center">
+    <div>
+      <p className="dim">404</p>
+      <h1 className="display mt-2 text-5xl md:text-7xl">
+        This page <span className="accent">isn’t here</span>.
+      </h1>
+      <Link to="/" className="pill pill-primary mt-8">
+        Back to the portfolio
+      </Link>
     </div>
+  </main>
   );
 };
 
