@@ -27,3 +27,4 @@ dist-ssr
 
 # Impeccable working screenshots
 .impeccable/review/
+.env*
