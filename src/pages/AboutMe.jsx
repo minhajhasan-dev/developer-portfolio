@@ -1,95 +1,59 @@
-import { Glow } from "@codaworks/react-glow";
-import { FaLayerGroup } from "react-icons/fa";
+import Portrait from "../components/Portrait";
 
-const AboutMe = () => {
-  return (
-    <div className="min-h-screen-custom flex p-4 justify-center items-center ">
-      <Glow color="hsl(338.69 100% 48.04%)">
-        <div className="space-y-5">
-          <div className="space-y-3 flex flex-col items-center">
-            <div className=" glowable-text">
-              <h1
-                className="md:text-5xl text-3xl
-               font-semibold"
-              >
-                Problem solver &lt;coder&gt;
-              </h1>
-            </div>
+const facts = [
+  [
+    "Introduction",
+    "I’m a skilled full-stack developer building across the whole stack. Proficient in HTML, CSS, Tailwind CSS, JavaScript, and React, I create dynamic, responsive web applications. With a solid foundation in Node.js, Express.js, MongoDB, and Firebase, I seamlessly integrate robust backend systems. Let’s collaborate to turn your ideas into impactful web applications!",
+  ],
+  [
+    "Diploma in Engineering",
+    "Graduated from Faridpur Polytechnic Institute as an Electrical Engineer.",
+  ],
+  [
+    "Complete Web Development Course",
+    "Graduated from Programming Hero as a Complete Web Developer.",
+  ],
+  [
+    "Always learning",
+    "I am constantly working on learning new technologies & following industry trends.",
+  ],
+  [
+    "Love working in team",
+    "I enjoy working in a team environment, but I can also work independently.",
+  ],
+];
 
-            <h3 className="md:text-base text-sm font-semibold text-center">
-              Frontend Developer with over 1 year of experience
-            </h3>
-          </div>{" "}
-          {/* image with information of mine */}
-          <div className="mt-3 lg:flex gap-2  items-center md:max-w-5xl ">
-            <div className="lg:order-2 lg:pb-0 pb-5 flex justify-center">
-              <img
-                className="rounded-full"
-                src="./minhaj.png"
-                alt="Minhajul Hasan"
-              />
-            </div>
-            <div className="flex-1  space-y-5 lg:order-1">
-              <div>
-                <FaLayerGroup className="text-xl" />
-                <h3 className="md:text-lg ">
-                  {" "}
-                  <span className="font-semibold">Introduction:</span> I'm a
-                  skilled frontend developer specializing in the MERN stack.
-                  Proficient in HTML, CSS, Tailwind CSS, JavaScript, and React,
-                  I create dynamic, responsive web applications. With a solid
-                  foundation in Node.js, Express.js, MongoDB, and Firebase, I
-                  seamlessly integrate robust backend systems. Let's collaborate
-                  to turn your ideas into impactful web applications!
-                </h3>
-              </div>
-              <div>
-                <FaLayerGroup className="text-xl" />
-                <h3 className="md:text-lg  ">
-                  {" "}
-                  <span className="font-semibold">
-                    Diploma in Engineering.
-                  </span>{" "}
-                  Graduated from Faridpur Polytechnic Institute as an Electrical
-                  Engineer.
-                </h3>
-              </div>
-              <div>
-                <FaLayerGroup className="text-xl" />
-                <h3 className="md:text-lg  ">
-                  {" "}
-                  <span className="font-semibold">
-                    Complete Web Development Course.
-                  </span>{" "}
-                  Graduated from Programming Hero as a Complete Web Developer.
-                </h3>
-              </div>
-              <div>
-                <FaLayerGroup className="text-xl" />
-                <h3 className="md:text-lg  ">
-                  {" "}
-                  <span className="font-semibold">
-                    Specializing in MERN Stack.
-                  </span>{" "}
-                  I am constantly working on learning new technologies &
-                  following industry trends.
-                </h3>
-              </div>
-              <div>
-                <FaLayerGroup className="text-xl" />
-                <h3 className="md:text-lg  ">
-                  {" "}
-                  <span className="font-semibold">Love working in team.</span> I
-                  enjoy working in a team environment, but I can also work
-                  independently.
-                </h3>
-              </div>
-            </div>
+const AboutMe = () => (
+  <div className="mx-auto max-w-[84rem] px-5 pt-10 md:px-10 md:pt-16">
+    <header className="max-w-4xl">
+      <h1 className="display text-6xl md:text-8xl">
+        <span className="line">
+          <span>
+        Problem solver, <span className="accent">coder</span>.
+      </span>
+        </span>
+      </h1>
+      <p className="dim measure enter mt-6 text-lg" style={{ "--d": "120ms" }}>
+        Full-stack developer, available for remote work with clients in the
+        UK, Europe and the US.
+      </p>
+    </header>
+
+    <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <figure className="lg:col-span-4 lg:order-2">
+        <Portrait resolve eager />
+      </figure>
+
+      <dl className="grid gap-10 lg:col-span-8 lg:order-1">
+        {facts.map(([title, text]) => (
+          <div key={title} className="grid gap-2 border-t border-line pt-6 md:grid-cols-12 md:gap-8">
+            <dt className="display text-2xl md:col-span-4">{title}</dt>
+            <dd className="measure md:col-span-8">{text}</dd>
           </div>
-        </div>
-      </Glow>
+        ))}
+      </dl>
     </div>
-  );
-};
+  </div>
+);
 
 export default AboutMe;

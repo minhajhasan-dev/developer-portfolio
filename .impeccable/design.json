@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "title": "Design System: Minhajul Hasan Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "hot-pink": { "role": "primary", "displayName": "Hot Pink", "canonical": "#ff3d94", "tonalRamp": ["#3d0020", "#6b0036", "#99004c", "#c20061", "#ff3d94", "#ff7ab5", "#ffb3d4", "#ffe3ef"] },
+      "deep-pink": { "role": "primary", "displayName": "Deep Pink (light theme)", "canonical": "#c20061", "tonalRamp": ["#3d0020", "#6b0036", "#99004c", "#c20061", "#ff3d94", "#ff7ab5", "#ffb3d4", "#ffe3ef"] },
+      "ink-night": { "role": "neutral", "displayName": "Ink Night", "canonical": "#0b0a14", "tonalRamp": ["#0b0a14", "#14122a", "#26233f", "#45415c", "#6e6a85", "#aaa6ba", "#d5d2de", "#ece7dc"] },
+      "ink-night-raise": { "role": "neutral", "displayName": "Ink Night Raise", "canonical": "#14122a" },
+      "bone": { "role": "neutral", "displayName": "Bone", "canonical": "#ece7dc" },
+      "dusk-grey": { "role": "neutral", "displayName": "Dusk Grey", "canonical": "#aaa6ba" },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#f4efe6", "tonalRamp": ["#17141f", "#2e2a3d", "#55506a", "#8a8599", "#b9b3a6", "#d9d1c0", "#e9e2d4", "#f4efe6"] },
+      "paper-raise": { "role": "neutral", "displayName": "Paper Raise", "canonical": "#e9e2d4" },
+      "paper-ink": { "role": "neutral", "displayName": "Paper Ink", "canonical": "#17141f" },
+      "paper-ink-dim": { "role": "neutral", "displayName": "Paper Ink Dim", "canonical": "#55506a" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Gloock 400 base for every serif role: names, headlines, list items." },
+      "hero": { "displayName": "Hero", "purpose": "Home headline only." },
+      "page-title": { "displayName": "Page Title", "purpose": "H1 of inner pages, one accent word." },
+      "section-title": { "displayName": "Section Title", "purpose": "Section headings." },
+      "project-title": { "displayName": "Project Title", "purpose": "Project names in cases." },
+      "body": { "displayName": "Body", "purpose": "Running text, 62ch measure." },
+      "label": { "displayName": "Label", "purpose": "Pill text." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Hero rise, dot opacity, image resolve, pill press." },
+      { "name": "rise", "value": "0.9s ease-out-expo, translateY(0.6em) to none, opacity 0 to 1, staggered by --d (0, 110, 260, 380ms)", "purpose": "The one authored entrance, on the hero and page titles. Disabled under prefers-reduced-motion." },
+      { "name": "enter-fade", "value": "1.6s ease-out, delayed 300ms and 500ms", "purpose": "Hero portrait and dot-field arrival." },
+      { "name": "resolve-image", "value": "opacity 0.7s, transform 1.1s, ease-out-expo", "purpose": "Project image resolving over the dots." },
+      { "name": "resolve-portrait", "value": "filter 0.9s ease-out-expo", "purpose": "Portrait greyscale to colour." },
+      { "name": "theme", "value": "0.3s background-color and color", "purpose": "Theme switch on body." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill",
+      "kind": "button",
+      "refersTo": "pill-primary",
+      "description": "Main action; inverts to outline on hover.",
+      "html": "<a class=\"ds-pill ds-pill-primary\" href=\"#\">Open my work</a>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1.4rem;border-radius:999px;font:600 .95rem/1 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .25s,color .25s,transform .25s cubic-bezier(.16,1,.3,1)}.ds-pill-primary{background:#ff3d94;color:#0b0a14;border:1px solid #ff3d94}.ds-pill-primary:hover{background:transparent;color:#ff3d94}.ds-pill:focus-visible{outline:2px solid #ff3d94;outline-offset:3px}.ds-pill:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Quiet Pill",
+      "kind": "button",
+      "refersTo": "pill-quiet",
+      "description": "Secondary control such as the mobile Menu toggle.",
+      "html": "<button class=\"ds-pill ds-pill-quiet\">Menu</button>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem 1.4rem;border-radius:999px;font:600 .95rem/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:border-color .25s}.ds-pill-quiet{background:transparent;color:#ece7dc;border:1px solid rgba(236,231,220,.16)}.ds-pill-quiet:hover{border-color:#ece7dc}.ds-pill:focus-visible{outline:2px solid #ff3d94;outline-offset:3px}.ds-pill:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "description": "Inline link with a 2px accent underline.",
+      "html": "<a class=\"ds-textlink\" href=\"#\">Download resume</a>",
+      "css": ".ds-textlink{color:#ece7dc;text-decoration:underline;text-decoration-color:#ff3d94;text-decoration-thickness:2px;text-underline-offset:.3em;transition:color .2s}.ds-textlink:hover{color:#ff3d94}.ds-textlink:focus-visible{outline:2px solid #ff3d94;outline-offset:3px}"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "description": "Dim by default, full ink and accent underline when current.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-navlink\" href=\"#\">Projects</a><a class=\"ds-navlink ds-current\" href=\"#\" aria-current=\"page\">About</a></nav>",
+      "css": ".ds-nav{display:flex;gap:2rem;font-family:'Hanken Grotesk',system-ui,sans-serif}.ds-navlink{position:relative;padding:.35rem 0;color:#aaa6ba;text-decoration:none;font-weight:500;transition:color .2s}.ds-navlink:hover,.ds-current{color:#ece7dc}.ds-current::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#ff3d94}.ds-navlink:focus-visible{outline:2px solid #ff3d94;outline-offset:3px}"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "44px round hairline button for the theme toggle and social links.",
+      "html": "<button class=\"ds-icon\" aria-label=\"Switch to light theme\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5\"/></svg></button>",
+      "css": ".ds-icon{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:999px;border:1px solid rgba(236,231,220,.16);background:transparent;color:#ece7dc;cursor:pointer;transition:border-color .2s}.ds-icon:hover{border-color:#ece7dc}.ds-icon:focus-visible{outline:2px solid #ff3d94;outline-offset:3px}"
+    },
+    {
+      "name": "Underline Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Borderless input with a bottom hairline that turns accent on focus.",
+      "html": "<label class=\"ds-label\">Email<input class=\"ds-field\" type=\"email\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-label{display:block;font:600 .875rem/1.4 'Hanken Grotesk',system-ui,sans-serif;color:#ece7dc}.ds-field{display:block;width:100%;margin-top:.25rem;padding:.75rem 0;background:transparent;color:#ece7dc;border:0;border-bottom:1px solid rgba(236,231,220,.16);border-radius:0;font:400 1rem 'Hanken Grotesk',system-ui,sans-serif;caret-color:#ff3d94;transition:border-color .2s}.ds-field::placeholder{color:#aaa6ba}.ds-field:hover{border-color:#aaa6ba}.ds-field:focus{outline:none;border-color:#ff3d94}"
+    },
+    {
+      "name": "Halftone Frame",
+      "kind": "card",
+      "refersTo": "case-frame",
+      "description": "Project frame: dots over a raised ground, colour image resolves on hover. Shown with a pure-CSS dot lattice stand-in.",
+      "html": "<div class=\"ds-frame\"><div class=\"ds-dots\"></div><div class=\"ds-img\"></div></div>",
+      "css": ".ds-frame{position:relative;overflow:hidden;aspect-ratio:1200/700;background:#14122a;border:1px solid rgba(236,231,220,.16);border-radius:10px}.ds-dots{position:absolute;inset:0;background-image:radial-gradient(circle,#ece7dc 0 1.6px,transparent 2.1px);background-size:10px 10px;opacity:.78;transition:opacity .7s cubic-bezier(.16,1,.3,1)}.ds-img{position:absolute;inset:0;background:linear-gradient(135deg,#ff3d94,#14122a);opacity:0;transform:scale(1.03);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1)}.ds-frame:hover .ds-img{opacity:1;transform:scale(1)}.ds-frame:hover .ds-dots{opacity:0}"
+    },
+    {
+      "name": "Hero Headline",
+      "kind": "custom",
+      "description": "Display serif, tight, with one accent word.",
+      "html": "<h1 class=\"ds-hero\">Products that <span>ship</span>.</h1>",
+      "css": ".ds-hero{margin:0;font:400 clamp(2.3rem,8.2vw,6rem)/.98 Gloock,Georgia,serif;letter-spacing:-.025em;color:#ece7dc;text-wrap:balance}.ds-hero span{color:#ff3d94}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Halftone Night",
+    "overview": "A near-black ink ground with imagery printed as dots. Every picture starts as a halftone screen, a field of bone-coloured dots, and resolves to full colour when the visitor hovers, focuses, or scrolls it to the middle of the viewport. The type is a tight, heavy display serif with exactly one pink word per headline, set against a quiet grotesque body. Controls are pills. The result reads as an agency showcase scaled down to one developer: confident, dark, a little theatrical, and legible.",
+    "keyCharacteristics": [
+      "Halftone dots as the imagery language, in two polarities (bone on night, ink on paper), always a positive image.",
+      "One display serif (Gloock) carrying names, headlines, and list items; one grotesque (Hanken Grotesk) for everything else.",
+      "One coloured word per headline, in the accent pink. Never two.",
+      "Pill-shaped controls; hairline rules and borders; no shadows, no card grids, no icon tiles, no kickers.",
+      "A single authored entrance on the hero (rise and fade), removed under reduced motion."
+    ],
+    "rules": [
+      { "name": "The One Word Rule", "body": "Each headline carries at most one accent-coloured word (.accent), chosen for meaning. A second coloured word dilutes the first.", "section": "colors" },
+      { "name": "The Positive Dot Rule", "body": "Dots are masks, not overlays: each theme has its own mask set (-dots.webp for dark, -dots-ink.webp for light) so the picture is always a positive image. Never invert a mask with a filter.", "section": "colors" },
+      { "name": "The No Shadow Rule", "body": "Separation is a hairline or a tonal step, never a shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do colour exactly one word per headline with .accent.",
+      "Do keep imagery halftone-first, and resolve it to colour on hover, focus, and mid-viewport.",
+      "Do supply both mask polarities (-dots.webp, -dots-ink.webp) for any new halftone image.",
+      "Do use pill shapes (999px) for every button and 44px minimum targets.",
+      "Do set Gloock at weight 400 with -0.025em tracking and 0.98 line-height, and cap running text at 62ch.",
+      "Do separate sections with 1px hairlines (--line) or the dot rule.",
+      "Do keep the hero entrance (rise, 0.9s on cubic-bezier(0.16, 1, 0.3, 1)) and remove it under prefers-reduced-motion.",
+      "Do read all colours from the CSS variables, never literals."
+    ],
+    "donts": [
+      "Don't add kickers, eyebrows, icon tiles, or card grids.",
+      "Don't use box-shadows or glow; the old pink-glow look is gone.",
+      "Don't invert a dot mask with a filter for the other theme.",
+      "Don't use a second accent colour or more than one coloured word per headline.",
+      "Don't set display type in bold or in the body face, or body copy in Gloock.",
+      "Don't add scroll-triggered entrance animation beyond the hero."
+    ]
+  }
+}

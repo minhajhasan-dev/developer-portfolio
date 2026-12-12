@@ -1,3 +1,531 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ---------- Fonts (self-hosted) ---------- */
+@font-face {
+  font-family: "Gloock";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/gloock-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Tokens ---------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0a14;
+  --bg-raise: #14122a;
+  --ink: #ece7dc;
+  --ink-dim: #aaa6ba;
+  --line: rgb(236 231 220 / 0.16);
+  --accent: #ff3d94;
+  --accent-ink: #0b0a14;
+  --dot: #ece7dc;
+  --dot-alpha: 0.78;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4efe6;
+  --bg-raise: #e9e2d4;
+  --ink: #17141f;
+  --ink-dim: #55506a;
+  --line: rgb(23 20 31 / 0.18);
+  --accent: #c20061;
+  --accent-ink: #ffffff;
+  --dot: #17141f;
+  --dot-alpha: 0.82;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+input,
+textarea {
+  caret-color: var(--accent);
+}
+* {
+  scrollbar-color: var(--ink-dim) var(--bg);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@property --r {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --scan {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 72%;
+}
+
+@layer components {
+/* ---------- Type ---------- */
+.display {
+  font-family: "Gloock", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.accent {
+  color: var(--accent);
+}
+.dim {
+  color: var(--ink-dim);
+}
+.measure {
+  max-width: 62ch;
+}
+
+/* ---------- Controls ---------- */
+.theme-icon-moon,
+:root[data-theme="light"] .theme-icon-sun {
+  display: none;
+}
+:root[data-theme="light"] .theme-icon-moon {
+  display: block;
+}
+.feature-list li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+.feature-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s,
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.pill-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+}
+.pill-primary:hover {
+  background: transparent;
+  color: var(--accent);
+}
+.pill-quiet {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.pill-quiet:hover {
+  border-color: var(--ink);
+}
+.pill:active {
+  transform: scale(0.97);
+}
+.textlink {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: color 0.2s;
+}
+.textlink:hover {
+  color: var(--accent);
+}
+
+.navlink {
+  position: relative;
+  padding: 0.35rem 0;
+  color: var(--ink-dim);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.navlink:hover,
+.navlink[aria-current="page"] {
+  color: var(--ink);
+}
+.navlink[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* ---------- Halftone ---------- */
+.dots {
+  position: absolute;
+  inset: 0;
+  background: transparent; /* nothing paints until a mask is set */
+  opacity: var(--dot-alpha);
+  -webkit-mask-image: var(--dots);
+  mask-image: var(--dots);
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root[data-theme="light"] .dots {
+  -webkit-mask-image: var(--dots-ink);
+  mask-image: var(--dots-ink);
+}
+.dots[style*="--dots"] {
+  background: var(--dot);
+}
+.dots-contain {
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: bottom;
+  mask-position: bottom;
+}
+
+/* Pure-CSS halftone field: a 45-degree lattice, like the raster screens */
+.dot-field {
+  position: absolute;
+  background-image: radial-gradient(circle at center, var(--accent) 0 1.6px, transparent 2.1px),
+    radial-gradient(circle at center, var(--accent) 0 1.6px, transparent 2.1px);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 70% 45%, #000 0%, transparent var(--scan));
+  mask-image: radial-gradient(ellipse 60% 55% at 70% 45%, #000 0%, transparent var(--scan));
+  pointer-events: none;
+  animation: scan-in 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+@keyframes scan-in {
+  from {
+    --scan: 0%;
+  }
+}
+.dot-rule {
+  height: 8px;
+  background-image: radial-gradient(circle at center, var(--ink-dim) 0 1.5px, transparent 2px);
+  background-size: 10px 8px;
+  opacity: 0.7;
+}
+
+/* ---------- Portrait: tonal photo that dissolves into pink halftone ---------- */
+.portrait {
+  position: relative;
+  aspect-ratio: 490 / 509;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+.portrait-fade {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 58%, transparent 98%);
+}
+.portrait .dots {
+  background: var(--accent);
+  opacity: 0.95;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.12) brightness(1.08);
+  -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 93%);
+  mask-image: linear-gradient(to bottom, #000 52%, transparent 93%);
+  transition: filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.portrait[data-resolve="true"]:hover img,
+.portrait[data-resolve="true"][data-inview="true"] img {
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait img {
+    transition: none;
+  }
+}
+
+/* ---------- Project case: halftone resolves to colour ---------- */
+.case-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1200 / 700;
+  background: var(--bg-raise);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.case-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  --r: 0%;
+  clip-path: circle(var(--r) at var(--mx, 50%) var(--my, 50%));
+  transform: scale(1.05);
+  transition: --r 0.45s cubic-bezier(0.7, 0, 0.84, 0),
+    transform 0.6s cubic-bezier(0.7, 0, 0.84, 0);
+}
+.case:hover .case-frame img,
+.case:focus-within .case-frame img,
+.case[data-inview="true"] .case-frame img {
+  --r: 150%;
+  transform: scale(1);
+  transition: --r 1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.case:hover .case-frame .dots,
+.case:focus-within .case-frame .dots,
+.case[data-inview="true"] .case-frame .dots {
+  opacity: 0;
+  transition: opacity 0.7s ease 0.3s;
+}
+
+/* ---------- Motion: one authored entrance ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.enter {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.enter-fade {
+  animation: fade 1.6s ease-out both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Headlines: each line unmasks upward */
+.line {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0 0.16em;
+  margin: -0.06em 0 -0.16em;
+}
+.line > span {
+  display: block;
+  animation: line-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes line-up {
+  from {
+    transform: translateY(108%);
+  }
+}
+
+/* Feedback: a link's arrow nudges, the link itself stays put */
+.pill svg {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pill:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Scroll progress line */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 60;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+@keyframes grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateY(64px);
+  }
+}
+
+/* Section headings unmask as they arrive. Visible by default: a script marks
+   only headings that start below the screen as "pending". */
+.scroll-line[data-reveal="pending"] {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(0.35em);
+}
+.scroll-line[data-reveal="in"] {
+  clip-path: inset(0 0 -25% 0);
+  transform: none;
+  transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Page changes: a short cross-fade; the header stays put */
+.vt-header {
+  view-transition-name: site-header;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: vt-out 0.22s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  ::view-transition-group(site-header) {
+    animation-duration: 0s;
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .enter-fade,
+  .line > span,
+  .dot-field {
+    animation: none;
+  }
+  /* No spreading or sliding: the colour simply fades in. */
+  .case-frame img {
+    clip-path: none;
+    opacity: 0;
+    transform: none;
+    transition: opacity 0.3s ease;
+  }
+  .case:hover .case-frame img,
+  .case:focus-within .case-frame img,
+  .case[data-inview="true"] .case-frame img {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+  .dots {
+    transition: opacity 0.3s ease;
+  }
+}
+
+/* ---------- Forms ---------- */
+.field {
+  width: 100%;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 0;
+  font: inherit;
+  transition: border-color 0.2s;
+  border-radius: 0;
+}
+.field::placeholder {
+  color: var(--ink-dim);
+}
+.field:hover {
+  border-color: var(--ink-dim);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.field:focus-visible {
+  outline: none;
+}
+
+}

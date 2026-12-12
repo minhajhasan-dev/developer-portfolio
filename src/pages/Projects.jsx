@@ -1,28 +1,28 @@
-import { Glow } from "@codaworks/react-glow";
-import MyProjects from "../components/MyProjects";
+import ProjectCase from "../components/ProjectCase";
+import projects from "../data/projects.json";
 
 const Projects = () => {
   return (
-    <div className="min-h-screen-custom flex justify-center items-center ">
-      <Glow color="hsl(338.69 100% 48.04%)">
-        <div className="space-y-5">
-          <div className="space-y-3 flex flex-col items-center">
-            <div className=" glowable-text">
-              <h1 className="md:text-5xl text-3xl  font-semibold">
-                My &#123; Dev &#125; Projects
-              </h1>
-            </div>
+    <div className="mx-auto max-w-[84rem] px-5 pt-10 md:px-10 md:pt-16">
+      <header className="max-w-4xl">
+        <h1 className="display text-6xl md:text-8xl">
+        <span className="line">
+          <span>
+          Projects, <span className="accent">live</span>.
+        </span>
+        </span>
+      </h1>
+        <p className="dim measure enter mt-6 text-lg" style={{ "--d": "120ms" }}>
+          Every project is open on the web. Hover over a project, or
+          scroll to it, to bring it into colour.
+        </p>
+      </header>
 
-            <h3 className="md:text-base text-sm font-semibold text-center">
-              Here are some of the projects I have worked on.{" "}
-            </h3>
-          </div>{" "}
-        </div>
-        {/* Project Showcase Here */}
-        <div className="flex justify-center my-5">
-          <MyProjects/>
-        </div>
-      </Glow>
+      <div className="mt-20 grid gap-28 md:mt-28">
+        {projects.map((p, i) => (
+          <ProjectCase key={p.slug} project={p} flip={i % 2 === 1} eager={i === 0} headingLevel={2} />
+        ))}
+      </div>
     </div>
   );
 };

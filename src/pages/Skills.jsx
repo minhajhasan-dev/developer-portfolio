@@ -1,109 +1,77 @@
-import { Glow } from "@codaworks/react-glow";
-import { BiLogoJavascript } from "react-icons/bi";
-import { FaGitAlt } from "react-icons/fa";
-import { LiaReact } from "react-icons/lia";
-import { RiNodejsLine } from "react-icons/ri";
-import { SiCss3, SiExpress, SiMongodb, SiTailwindcss } from "react-icons/si";
+const groups = [
+  {
+    title: "Frontend",
+    items: [
+      ["JavaScript", "Strong JS fundamentals, ES6+ features, and modern JS concepts."],
+      ["React", "Building fast and efficient React Apps and websites."],
+      ["Tailwind CSS", "Proficient in TailwindCSS, a utility-first CSS framework."],
+      ["CSS", "Proficient in CSS, and modern CSS frameworks."],
+      ["Astro", "Building fast, content-focused websites with Astro."],
+      ["Responsive design", "Layouts that work from phones to wide desktops, with accessible, keyboard-friendly controls."],
+    ],
+  },
+  {
+    title: "Backend",
+    items: [
+      ["Node.js", "Building scalable backend applications using NodeJS."],
+      ["Express", "Building robust backend APIs using ExpressJS."],
+      ["MongoDB", "Using MongoDB for scalable databases on the backend."],
+      ["Ruby on Rails", "Building full-stack web applications with Ruby on Rails."],
+      ["REST APIs", "Designing clear endpoints that connect React frontends to the database."],
+      ["Firebase", "Authentication and hosting for full-stack web apps."],
+    ],
+  },
+  {
+    title: "AI-assisted development",
+    items: [
+      ["Claude Code", "Building features with an AI pair programmer: planning, implementing, reviewing and testing in the real codebase."],
+      ["AI-guided design", "Directing AI tools with a written product brief and design system, then reviewing the result against it."],
+      ["Prompt engineering", "Writing clear briefs and constraints so AI output is production-ready, then checking it before it ships."],
+    ],
+  },
+  {
+    title: "Tooling and delivery",
+    items: [
+      ["Git", "DevOps tools for streamlined source code management."],
+      ["Vite", "Fast local development and optimised production builds."],
+      ["Deployment", "Shipping to Vercel, Netlify and Firebase Hosting, with live links for every project."],
+    ],
+  },
+];
 
-const Skills = () => {
-  return (
-    <div className="min-h-screen-custom flex justify-center items-center ">
-      <Glow color="hsl(338.69 100% 48.04%)">
-        <div className="space-y-5">
-          <div className="space-y-3 flex flex-col items-center">
-            <div className=" glowable-text">
-              <h1 className="md:text-5xl text-3xl  font-semibold">
-                My &#123; Development &#125; Skills
-              </h1>
-            </div>
+const Skills = () => (
+  <div className="mx-auto max-w-[84rem] px-5 pt-10 md:px-10 md:pt-16">
+    <header className="max-w-4xl">
+      <h1 className="display text-6xl md:text-8xl">
+        <span className="line">
+          <span>
+        What I build <span className="accent">with</span>.
+      </span>
+        </span>
+      </h1>
+      <p className="dim measure enter mt-6 text-lg" style={{ "--d": "120ms" }}>
+        As a full-stack developer, these are the skills I bring.
+      </p>
+    </header>
 
-            <h3 className="md:text-base text-sm font-semibold text-center">
-              As a MERN stack developer, I have gained the following skills.
-            </h3>
-          </div>{" "}
-        </div>
-        {/* skills grid here */}
-        <div className="pt-16 gap-10 p-5 grid md:grid-cols-4 grid-cols-1 lg:max-w-5xl max-w-3xl mx-auto">
-          <div className="flex flex-col space-y-2">
-            <BiLogoJavascript className="size-14" />
-
-            <div className="flex flex-col items-start">
-              <h3 className="text-lg font-semibold text-center">JavaScript</h3>
-              <p className="text-sm font-semibold">
-                Strong JS fundamentals, ES6+ features, and modern JS concepts.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col space-y-2">
-            <SiTailwindcss className="size-14" />
-
-            <div className="flex flex-col items-start">
-              <h3 className="text-lg font-semibold text-center">TailwindCSS</h3>
-              <p className="text-sm font-semibold">
-                Proficient in TailwindCSS, a utility-first CSS framework.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col space-y-2">
-            <LiaReact className="size-14" />
-
-            <div className="flex flex-col items-start">
-              <h3 className="text-lg font-semibold text-center">React</h3>
-              <p className="text-sm font-semibold">
-                Building fast and efficient React Apps and websites.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col space-y-2">
-            <FaGitAlt className="size-14 " />
-
-            <div className="flex flex-col items-start">
-              <h3 className="text-lg font-semibold text-center">Git</h3>
-              <p className="text-sm font-semibold">
-                DevOps tools for streamlined source code management.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col space-y-2">
-            <SiCss3 className="size-14 " />
-            <div className="flex flex-col items-start">
-              <h3 className="text-lg font-semibold text-center">CSS</h3>
-              <p className="text-sm font-semibold">
-                Proficient in CSS, and modern CSS frameworks.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col space-y-2">
-            <SiMongodb className="size-14 " />
-            <div className="flex flex-col items-start">
-              <h3 className="text-lg font-semibold text-center">MongoDB</h3>
-              <p className="text-sm font-semibold">
-                Using MongoDB for scalable databases on the backend.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col space-y-2">
-            <SiExpress className="size-14 " />
-            <div className="flex flex-col items-start">
-              <h3 className="text-lg font-semibold text-center">ExpressJS</h3>
-              <p className="text-sm font-semibold">
-                Building robust backend APIs using ExpressJS.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col space-y-2">
-            <RiNodejsLine className="size-14 " />
-            <div className="flex flex-col items-start">
-              <h3 className="text-lg font-semibold text-center">NodeJS</h3>
-              <p className="text-sm font-semibold">
-                Building scalable backend applications using NodeJS.
-              </p>
-            </div>
-          </div>
-        </div>
-      </Glow>
+    <div className="mt-20 grid gap-16">
+      {groups.map((g) => (
+        <section key={g.title} className="grid gap-6 border-t border-line pt-8 lg:grid-cols-12" aria-labelledby={`g-${g.title}`}>
+          <h2 id={`g-${g.title}`} className="display text-3xl md:text-4xl lg:col-span-3">
+            {g.title}
+          </h2>
+          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-9">
+            {g.items.map(([name, text]) => (
+              <div key={name}>
+                <dt className="display text-2xl">{name}</dt>
+                <dd className="dim mt-1">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
     </div>
-  );
-};
+  </div>
+);
 
 export default Skills;
