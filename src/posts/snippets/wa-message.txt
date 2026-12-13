@@ -1,0 +1,19 @@
+const lines = [...cart].map(([id, qty]) => {
+  const item = items.get(id);
+  return `${qty} × ${item.name}  ${euro(item.price * qty)}`;
+});
+
+const message = [
+  `*New order ${id}* · ${delivery ? "Delivery" : "Pickup"}${preorder ? " · PRE-ORDER" : ""}`,
+  timeLine, // "Ready: *as soon as possible* (about 20 min)", or the chosen slot
+  "",
+  ...lines,
+  "",
+  `*Total: ${euro(total)}* · ${payment}`,
+  "",
+  `Name: ${name}`,
+  `Phone: ${phone}`,
+  delivery ? `Address: ${address}` : null,
+  pin ? `Pin: https://maps.google.com/?q=${pin.lat},${pin.lng}` : null,
+  notes ? `Notes: ${notes}` : null,
+].filter((line) => line !== null).join("\n");

@@ -1,25 +1,39 @@
+import { Link } from "react-router-dom";
 import Portrait from "../components/Portrait";
+
+const caseLink = (slug, name) => (
+  <Link to={`/projects/${slug}`} unstable_viewTransition className="textlink">
+    {name}
+  </Link>
+);
 
 const facts = [
   [
-    "Introduction",
-    "I’m a skilled full-stack developer building across the whole stack. Proficient in HTML, CSS, Tailwind CSS, JavaScript, and React, I create dynamic, responsive web applications. With a solid foundation in Node.js, Express.js, MongoDB, and Firebase, I seamlessly integrate robust backend systems. Let’s collaborate to turn your ideas into impactful web applications!",
+    "What I build",
+    <>
+      Websites that put the practical facts first: the menu, the opening
+      hours, where you are and how to order. My two most recent projects are
+      concept sites for restaurants in Cyprus, built as pitches:{" "}
+      {caseLink("the-big-bad-wolf", "The Big Bad Wolf")}, a souvlaki bar with
+      four branches, and {caseLink("guido-the-goose", "Guido & The Goose")}, a
+      wood-fired pizzeria in Nicosia. Both are live, in English and Greek.
+    </>,
   ],
   [
-    "Diploma in Engineering",
-    "Graduated from Faridpur Polytechnic Institute as an Electrical Engineer.",
+    "How I build",
+    "Static sites with Astro, or plain HTML, CSS and JavaScript, when a business needs speed and low hosting costs. React, Node.js, Express and MongoDB, or Ruby on Rails, when a project needs accounts, payments or a database.",
   ],
   [
-    "Complete Web Development Course",
-    "Graduated from Programming Hero as a Complete Web Developer.",
+    "Where I work from",
+    "Bangladesh, on GMT+6. I work remotely with clients in the UK, Europe and the US. I’m 5–6 hours ahead of the UK, so your morning is my afternoon.",
   ],
   [
-    "Always learning",
-    "I am constantly working on learning new technologies & following industry trends.",
+    "Education",
+    "A Diploma in Engineering (Electrical) from Faridpur Polytechnic Institute in 2022, then the Complete Web Development course at Programming Hero in 2024, which is where I moved into web development.",
   ],
   [
-    "Love working in team",
-    "I enjoy working in a team environment, but I can also work independently.",
+    "Working with AI",
+    "I build with Claude Code as a pair programmer, from planning to review, and I check every change myself before it ships.",
   ],
 ];
 
@@ -34,8 +48,10 @@ const AboutMe = () => (
         </span>
       </h1>
       <p className="dim measure enter mt-6 text-lg" style={{ "--d": "120ms" }}>
-        Full-stack developer, available for remote work with clients in the
-        UK, Europe and the US.
+        I’m Minhajul Hasan, a full-stack developer in Bangladesh. I build
+        websites for restaurants, cafés and small businesses, and web apps when
+        a project needs more, working remotely with clients in the UK, Europe
+        and the US.
       </p>
     </header>
 
@@ -44,14 +60,24 @@ const AboutMe = () => (
         <Portrait resolve eager />
       </figure>
 
-      <dl className="grid gap-10 lg:col-span-8 lg:order-1">
-        {facts.map(([title, text]) => (
-          <div key={title} className="grid gap-2 border-t border-line pt-6 md:grid-cols-12 md:gap-8">
-            <dt className="display text-2xl md:col-span-4">{title}</dt>
-            <dd className="measure md:col-span-8">{text}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="lg:col-span-8 lg:order-1">
+        <dl className="grid gap-10">
+          {facts.map(([title, text]) => (
+            <div key={title} className="grid gap-2 border-t border-line pt-6 md:grid-cols-12 md:gap-8">
+              <dt className="display text-2xl md:col-span-4">{title}</dt>
+              <dd className="measure md:col-span-8">{text}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+          <Link to="/services" unstable_viewTransition className="textlink">
+            What I build for businesses
+          </Link>
+          <Link to="/resume" unstable_viewTransition className="textlink">
+            Resume
+          </Link>
+        </div>
+      </div>
     </div>
   </div>
 );

@@ -1,36 +1,75 @@
+import posts from "./data/posts.json";
 import projects from "./data/projects.json";
+import skills from "./data/skills.json";
+import { SITE_URL } from "./site";
 
-// One place for every page's title, description, canonical URL and
-// structured data. Used at build time (pre-rendered HTML) and in the
-// browser (when navigating between pages).
+// One place for every page's title, description, canonical URL, dates and
+// structured data. Used at build time (pre-rendered HTML, sitemap.xml) and
+// in the browser (when navigating between pages).
+//
+// Dates: when you change what a page says, set its `updated` date below
+// (or the project's `updated` in projects.json). The sitemap, the
+// structured data and the "Updated" line on project pages all read it, and
+// `npm run indexnow` uses it to tell Bing which pages changed.
 
-export const SITE_URL = "https://minhajhasan.vercel.app";
+export { SITE_URL, posts };
+
 const SITE_NAME = "Minhajul Hasan";
 const DEFAULT_IMAGE = `${SITE_URL}/og.jpg`;
+const PERSON_ID = `${SITE_URL}/#person`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const BLOG_ID = `${SITE_URL}/writing#blog`;
+export const FEED_TITLE = "Minhajul Hasan: Writing";
 
+const url = (path) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`);
+const latest = (...dates) => dates.sort().at(-1);
+const lastProjectUpdate = latest(...projects.map((p) => p.updated));
+
+// Who the site is about. The same node goes on every page, so any page an
+// AI or search engine lands on says who made it.
 const PERSON = {
   "@type": "Person",
-  "@id": `${SITE_URL}/#person`,
+  "@id": PERSON_ID,
   name: "Minhajul Hasan",
   alternateName: "Minhaj Hasan",
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/minhaj.png`,
   jobTitle: "Full-stack Developer",
   description:
-    "Full-stack developer building websites and web apps, available for remote work with clients in the UK, Europe and the US.",
+    "Full-stack developer in Bangladesh who builds websites for restaurants, cafés and small businesses, working remotely with clients in the UK, Europe and the US.",
+  homeLocation: { "@type": "Country", name: "Bangladesh" },
   knowsAbout: [
-    "React",
-    "Node.js",
-    "Ruby on Rails",
-    "Astro",
-    "MongoDB",
-    "Tailwind CSS",
-    "Web development",
+    "Full-stack web development",
+    "Restaurant websites",
+    "Small business websites",
+    "WhatsApp ordering",
+    "Multilingual websites",
+    "Local SEO",
+    ...skills.flatMap((g) => g.items.map(([name]) => name)),
   ],
-  alumniOf: {
-    "@type": "EducationalOrganization",
-    name: "Faridpur Polytechnic Institute",
-  },
+  hasCredential: [
+    {
+      "@type": "EducationalOccupationalCredential",
+      name: "Diploma in Engineering (Electrical)",
+      credentialCategory: "diploma",
+      dateCreated: "2022",
+      recognizedBy: {
+        "@type": "EducationalOrganization",
+        name: "Faridpur Polytechnic Institute",
+      },
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      name: "Complete Web Development",
+      credentialCategory: "certificate",
+      dateCreated: "2024",
+      recognizedBy: { "@type": "EducationalOrganization", name: "Programming Hero" },
+    },
+  ],
+  alumniOf: [
+    { "@type": "EducationalOrganization", name: "Faridpur Polytechnic Institute" },
+    { "@type": "EducationalOrganization", name: "Programming Hero" },
+  ],
   sameAs: [
     "https://github.com/minhajhasan-dev",
     "https://www.linkedin.com/in/minhajul-hasan",
@@ -39,104 +78,244 @@ const PERSON = {
   ],
 };
 
-const url = (path) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`);
+const WEBSITE = {
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  inLanguage: "en",
+  publisher: { "@id": PERSON_ID },
+};
 
-const breadcrumbs = (items) => ({
-  "@type": "BreadcrumbList",
-  itemListElement: items.map(([name, path], i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    name,
-    item: url(path),
-  })),
-});
+// What the Services page offers, for search engines and AI assistants.
+const AREA_SERVED = [
+  { "@type": "Country", name: "United Kingdom" },
+  { "@type": "Place", name: "Europe" },
+  { "@type": "Country", name: "United States" },
+];
+const SERVICES = [
+  ["restaurant-websites", "Restaurant and café websites", "Websites for restaurants, cafés, bakeries, takeaways and bars, with the menu, opening hours, directions and ordering."],
+  ["whatsapp-ordering", "WhatsApp ordering for restaurants", "An order basket on the website that sends each order to the restaurant’s WhatsApp as a ready-written message, with no ordering platform or commission."],
+  ["multilingual-websites", "Multilingual small business websites", "Websites in two languages, such as English and Greek, with the tags search engines need to show each visitor the right one."],
+  ["local-search", "Local search setup", "Structured data with the address, opening hours and map position for each location, plus titles, descriptions and a sitemap."],
+  ["web-apps", "Full-stack web app development", "Web apps with React, Node.js, Express, MongoDB or Ruby on Rails, for projects that need accounts, payments or a database."],
+].map(([id, name, description]) => ({
+  "@type": "Service",
+  "@id": `${SITE_URL}/services#${id}`,
+  name,
+  description,
+  provider: { "@id": PERSON_ID },
+  areaServed: AREA_SERVED,
+}));
 
 const pages = {
   "/": {
-    title: "Minhajul Hasan | Full-stack Developer for UK, EU & US Clients",
+    title: "Minhajul Hasan | Restaurant & Small Business Website Developer",
     description:
-      "Full-stack developer building fast websites and web apps with React, Node.js, Ruby on Rails and Astro. Available for remote projects with UK, EU and US clients.",
-    jsonLd: [
-      PERSON,
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        name: SITE_NAME,
-        url: `${SITE_URL}/`,
-        publisher: { "@id": PERSON["@id"] },
-      },
-    ],
+      "Full-stack developer in Bangladesh building websites for restaurants, cafés and small businesses, with menus, online ordering and local search. Remote, for UK, EU and US clients.",
+    updated: latest("2026-12-13", lastProjectUpdate),
+    pageType: "WebPage",
+    page: { about: { "@id": PERSON_ID } },
   },
   "/projects": {
-    title: "Projects | Minhajul Hasan, Full-stack Developer",
+    title: "Projects | Restaurant Website Concepts by Minhajul Hasan",
     description:
-      "Live websites and web apps by Minhajul Hasan: restaurant websites in Cyprus, a video calling app, a medical camp platform and more.",
-    jsonLd: [
-      {
-        "@type": "CollectionPage",
-        name: "Projects by Minhajul Hasan",
-        url: url("/projects"),
-        author: { "@id": PERSON["@id"] },
-        mainEntity: {
-          "@type": "ItemList",
-          itemListElement: projects.map((p, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            url: url(`/projects/${p.slug}`),
-            name: p.project_name,
-          })),
-        },
+      "Two live concept websites for restaurants in Cyprus: a four-branch souvlaki bar with Foody and Wolt ordering, and a Nicosia pizzeria with WhatsApp ordering.",
+    updated: latest("2026-12-13", lastProjectUpdate),
+    pageType: "CollectionPage",
+    crumbs: [["Projects", "/projects"]],
+    page: {
+      author: { "@id": PERSON_ID },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: projects.map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: url(`/projects/${p.slug}`),
+          name: p.project_name,
+        })),
       },
-      breadcrumbs([
-        ["Home", "/"],
-        ["Projects", "/projects"],
-      ]),
-    ],
+    },
   },
   "/about-me": {
     title: "About Minhajul Hasan | Full-stack Developer",
     description:
-      "Minhajul Hasan is a full-stack developer with an electrical engineering background, available for remote work with clients in the UK, Europe and the US.",
-    jsonLd: [
-      {
-        "@type": "ProfilePage",
-        url: url("/about-me"),
-        mainEntity: PERSON,
-      },
-    ],
+      "Minhajul Hasan is a full-stack developer in Bangladesh who builds websites for restaurants and small businesses, working remotely with clients in the UK, Europe and the US.",
+    updated: "2026-12-13",
+    pageType: "ProfilePage",
+    crumbs: [["About", "/about-me"]],
+    page: {
+      dateCreated: "2024-07-04",
+      mainEntity: { "@id": PERSON_ID },
+    },
   },
   "/skills": {
     title: "Skills | Minhajul Hasan, Full-stack Developer",
     description:
       "The tools Minhajul Hasan builds with: React, Astro, Tailwind CSS, Node.js, Express, Ruby on Rails, MongoDB, Firebase, Claude Code and more.",
-    jsonLd: [],
+    updated: "2026-12-12",
+    pageType: "WebPage",
+    crumbs: [["Skills", "/skills"]],
+    page: { about: { "@id": PERSON_ID } },
+  },
+  "/services": {
+    title: "Websites for Restaurants, Cafés & Small Businesses | Minhajul Hasan",
+    description:
+      "Websites for restaurants, cafés, bakeries, takeaways, bars and other small businesses: menus, WhatsApp and delivery-app ordering, opening hours, two languages and local search.",
+    updated: "2026-12-13",
+    pageType: "WebPage",
+    crumbs: [["Services", "/services"]],
+    page: { about: SERVICES.map((s) => ({ "@id": s["@id"] })) },
+    nodes: SERVICES,
+  },
+  "/resume": {
+    title: "Resume | Minhajul Hasan, Full-stack Developer",
+    description:
+      "Resume of Minhajul Hasan, a full-stack developer in Bangladesh: projects, skills and education. Remote, for clients in the UK, Europe and the US.",
+    updated: "2026-12-13",
+    pageType: "WebPage",
+    crumbs: [["Resume", "/resume"]],
+    page: { about: { "@id": PERSON_ID } },
+  },
+  "/writing": {
+    title: "Writing | Restaurant Website How-tos by Minhajul Hasan",
+    description:
+      "How I build websites for restaurants and small businesses: WhatsApp ordering, opening hours that handle late closing, two languages and local search, with the code from real projects.",
+    updated: latest(...posts.map((p) => p.updated)),
+    pageType: "CollectionPage",
+    crumbs: [["Writing", "/writing"]],
+    page: { mainEntity: { "@id": BLOG_ID } },
+    nodes: [
+      {
+        "@type": "Blog",
+        "@id": BLOG_ID,
+        name: FEED_TITLE,
+        url: url("/writing"),
+        inLanguage: "en",
+        author: { "@id": PERSON_ID },
+        publisher: { "@id": PERSON_ID },
+        blogPost: posts.map((p) => ({
+          "@type": "BlogPosting",
+          headline: p.title,
+          url: url(`/writing/${p.slug}`),
+          datePublished: p.published,
+        })),
+      },
+    ],
   },
 };
 
 for (const p of projects) {
   const path = `/projects/${p.slug}`;
-  pages[path] = {
-    title: `${p.project_name} | ${p.type} by Minhajul Hasan`,
+  const workId = `${url(path)}#work`;
+
+  // The project itself: the live site or app, which this page describes.
+  const work = {
+    "@type": "CreativeWork",
+    "@id": workId,
+    name: p.project_name,
     description: p.description,
+    url: p.live_link,
+    image: `${SITE_URL}${p.image}`,
+    author: { "@id": PERSON_ID },
+    genre: p.type,
+    dateCreated: p.built,
+    keywords: p.technologies_used.join(", "),
+    mainEntityOfPage: { "@id": `${url(path)}#webpage` },
+  };
+  if (p.location) work.spatialCoverage = { "@type": "Place", name: p.location };
+  if (p.github_link) {
+    work.isBasedOn = {
+      "@type": "SoftwareSourceCode",
+      name: `${p.project_name} source code`,
+      codeRepository: p.github_link,
+    };
+  }
+
+  pages[path] = {
+    title: p.seo_title || `${p.project_name} | ${p.type} by Minhajul Hasan`,
+    description: p.description,
+    updated: p.updated,
     type: "article",
     image: `${SITE_URL}/work/${p.slug}-og.jpg`,
-    jsonLd: [
+    pageType: "ItemPage",
+    crumbs: [
+      ["Projects", "/projects"],
+      [p.project_name, path],
+    ],
+    page: { mainEntity: { "@id": workId } },
+    nodes: [work],
+  };
+}
+
+for (const p of posts) {
+  const path = `/writing/${p.slug}`;
+  const articleId = `${url(path)}#article`;
+  const image = p.project ? `${SITE_URL}/work/${p.project}-og.jpg` : DEFAULT_IMAGE;
+  pages[path] = {
+    title: `${p.title} | Minhajul Hasan`,
+    description: p.description,
+    updated: p.updated,
+    published: p.published,
+    type: "article",
+    image,
+    pageType: "WebPage",
+    crumbs: [
+      ["Writing", "/writing"],
+      [p.title, path],
+    ],
+    page: { mainEntity: { "@id": articleId } },
+    nodes: [
       {
-        "@type": "CreativeWork",
-        name: p.project_name,
+        "@type": "BlogPosting",
+        "@id": articleId,
+        headline: p.title,
         description: p.description,
-        url: url(path),
-        image: `${SITE_URL}${p.image}`,
-        author: { "@id": PERSON["@id"] },
-        keywords: p.technologies_used.join(", "),
+        datePublished: p.published,
+        dateModified: p.updated,
+        inLanguage: "en",
+        image,
+        author: { "@id": PERSON_ID },
+        publisher: { "@id": PERSON_ID },
+        mainEntityOfPage: { "@id": `${url(path)}#webpage` },
       },
-      breadcrumbs([
-        ["Home", "/"],
-        ["Projects", "/projects"],
-        [p.project_name, path],
-      ]),
     ],
   };
+}
+
+// Every page's graph: who made the site, the site, this page, its
+// breadcrumb trail, and anything the page is about.
+for (const [path, p] of Object.entries(pages)) {
+  const pageId = `${url(path)}#webpage`;
+  const graph = [
+    PERSON,
+    WEBSITE,
+    {
+      "@type": p.pageType,
+      "@id": pageId,
+      url: url(path),
+      name: p.title,
+      description: p.description,
+      isPartOf: { "@id": WEBSITE_ID },
+      inLanguage: "en",
+      dateModified: p.updated,
+      ...(p.crumbs && { breadcrumb: { "@id": `${url(path)}#breadcrumb` } }),
+      ...p.page,
+    },
+  ];
+  if (p.crumbs) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": `${url(path)}#breadcrumb`,
+      itemListElement: [["Home", "/"], ...p.crumbs].map(([name, itemPath], i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name,
+        item: url(itemPath),
+      })),
+    });
+  }
+  p.jsonLd = [...graph, ...(p.nodes || [])];
 }
 
 const NOT_FOUND = {
@@ -194,8 +373,16 @@ export function renderHead(seo) {
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(seo.title)}" />`,
     `<meta name="twitter:description" content="${esc(seo.description)}" />`,
-    `<meta name="twitter:image" content="${esc(seo.image)}" />`
+    `<meta name="twitter:image" content="${esc(seo.image)}" />`,
+    `<link rel="alternate" type="application/rss+xml" title="${FEED_TITLE}" href="${SITE_URL}/rss.xml" />`
   );
+  if (seo.published) {
+    tags.push(
+      `<meta property="article:published_time" content="${seo.published}" />`,
+      `<meta property="article:modified_time" content="${seo.updated}" />`,
+      `<meta property="article:author" content="${SITE_URL}/about-me" />`
+    );
+  }
   if (seo.jsonLd?.length) {
     const graph = { "@context": "https://schema.org", "@graph": seo.jsonLd };
     tags.push(
