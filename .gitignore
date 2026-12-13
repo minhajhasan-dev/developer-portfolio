@@ -49,5 +49,8 @@ Thumbs.db
 *.sln
 *.sw?
 
-# Private working notes: profile copy, outreach drafts, AI visibility log
-notes/
+.vercel
+
+# Impeccable working screenshots
+.impeccable/review/
+.env*
