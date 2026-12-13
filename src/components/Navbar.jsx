@@ -4,6 +4,8 @@ import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { to: "/projects", label: "Projects" },
+  { to: "/services", label: "Services" },
+  { to: "/writing", label: "Writing" },
   { to: "/about-me", label: "About" },
   { to: "/skills", label: "Skills" },
 ];

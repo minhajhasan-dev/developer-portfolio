@@ -1,14 +1,16 @@
 import React from "react";
-import { renderToString } from "react-dom/server";
+import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import {
   createStaticHandler,
   createStaticRouter,
+  StaticRouter,
   StaticRouterProvider,
 } from "react-router-dom/server";
+import { bodies } from "./posts";
 import { routes } from "./routes/Routes.jsx";
-import { getSeo, indexablePaths, renderHead, SITE_URL } from "./seo";
+import { FEED_TITLE, getSeo, indexablePaths, posts, renderHead, SITE_URL } from "./seo";
 
-export { indexablePaths, SITE_URL };
+export { FEED_TITLE, getSeo, indexablePaths, posts, SITE_URL };
 
 // Renders one URL to HTML at build time.
 export async function render(pathname) {
@@ -22,4 +24,17 @@ export async function render(pathname) {
     </React.StrictMode>
   );
   return { html, head: renderHead(getSeo(pathname)), status: context.statusCode };
+}
+
+// An article's body alone, for the RSS feed. Site links become absolute so
+// they still work when the feed is read (or imported) somewhere else.
+export function renderPostBody(slug) {
+  const Body = bodies[slug];
+  if (!Body) throw new Error(`No article body for ${slug}`);
+  const html = renderToStaticMarkup(
+    <StaticRouter location={`/writing/${slug}`}>
+      <Body />
+    </StaticRouter>
+  );
+  return html.replace(/href="\//g, `href="${SITE_URL}/`);
 }

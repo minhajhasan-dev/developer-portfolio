@@ -529,3 +529,177 @@ textarea {
 }
 
 }
+
+/* ---------- Articles (/writing) ---------- */
+.post {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+.post > * {
+  max-width: 62ch;
+}
+.post > * + * {
+  margin-top: 1.25rem;
+}
+.post h2 {
+  font-family: "Gloock", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  text-wrap: balance;
+  margin-top: 3.5rem;
+}
+.post h2 + * {
+  margin-top: 1rem;
+}
+.post a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: color 0.2s;
+}
+.post a:hover {
+  color: var(--accent);
+}
+.post strong {
+  font-weight: 650;
+}
+.post ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+.post ul li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+.post ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.post li + li {
+  margin-top: 0.6rem;
+}
+.post code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--bg-raise);
+  border-radius: 0.3rem;
+  padding: 0.1em 0.35em;
+}
+.post pre {
+  max-width: 48rem;
+  overflow-x: auto;
+  background: var(--bg-raise);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.post pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+.post pre:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Print (the resume's "Save as PDF") ---------- */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --bg: #fff;
+    --bg-raise: #fff;
+    --ink: #000;
+    --ink-dim: #3a3a3a;
+    --line: #c8c8c8;
+    --accent: #000;
+  }
+  .vt-header,
+  footer,
+  .progress,
+  .no-print,
+  a[href="#main"] {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  body {
+    font-size: 10.5pt;
+  }
+  main {
+    padding-bottom: 0;
+  }
+  .resume {
+    padding: 0;
+    max-width: none;
+  }
+  /* One A4 page: headings in a narrow left column, tighter type and spacing. */
+  .resume {
+    font-size: 9.5pt;
+  }
+  .resume h1 {
+    font-size: 26pt;
+  }
+  .resume h2 {
+    font-size: 14pt;
+  }
+  .resume h3,
+  .resume dt.display {
+    font-size: 12pt;
+  }
+  .resume .text-lg,
+  .resume .text-xl {
+    font-size: 10.5pt;
+  }
+  .resume .text-lg {
+    line-height: 1.45;
+  }
+  .resume .text-sm {
+    font-size: 8.5pt;
+  }
+  .resume header .mt-6,
+  .resume header .mt-4 {
+    margin-top: 0.4rem;
+  }
+  .resume .mt-20 {
+    margin-top: 1rem;
+  }
+  .resume .gap-16 {
+    gap: 0.9rem;
+  }
+  .resume section {
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1rem;
+    padding-top: 0.75rem;
+    break-inside: avoid;
+  }
+  .resume section > :nth-child(2) {
+    row-gap: 0.75rem;
+  }
+  .resume article {
+    break-inside: avoid;
+  }
+  .textlink {
+    text-decoration: none;
+  }
+}

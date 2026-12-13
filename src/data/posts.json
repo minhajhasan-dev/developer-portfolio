@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "whatsapp-ordering-without-a-backend",
+    "title": "WhatsApp ordering for a restaurant website, without a backend",
+    "accent": "WhatsApp",
+    "description": "How a static restaurant website can take pickup and delivery orders: a basket in the browser, time slots from the opening hours, and a ready-written order sent to the shop's WhatsApp. No server, no database, no ordering platform.",
+    "published": "2026-12-13",
+    "updated": "2026-12-13",
+    "project": "guido-the-goose"
+  },
+  {
+    "slug": "open-now-after-midnight",
+    "title": "An “open now” badge for a restaurant that closes after midnight",
+    "accent": "midnight",
+    "description": "A live open or closed label for a restaurant website that stays right after midnight and for visitors in other time zones, using Intl.DateTimeFormat and a check for yesterday's late shift.",
+    "published": "2026-12-13",
+    "updated": "2026-12-13",
+    "project": "the-big-bad-wolf"
+  }
+]

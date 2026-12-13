@@ -10,37 +10,39 @@ web
 
 Two audiences, weighted about equally:
 
-- **Recruiters and hiring managers** deciding whether to interview Minhajul for a developer role. They scan quickly, often arriving from a resume, LinkedIn or GitHub link, and want proof of skill and a resume to download.
-- **Freelance clients** deciding whether to hire Minhajul to build a website or web app. They want to see finished, working products and an easy way to get in touch.
+- **Freelance clients**, led by restaurants, cafés, bakeries, takeaways, bars and other small local businesses (owner's chosen niche, Dec 2026), deciding whether to hire Minhajul to build their website. They want to see working sites, what's included, and an easy way to get in touch. `/services` is written for them.
+- **Recruiters and hiring managers** deciding whether to interview Minhajul for a developer role. They scan quickly, often arriving from LinkedIn or GitHub, and want proof of skill and a resume (`/resume`).
 
 ## Product Purpose
 
-The personal portfolio of Minhajul Hasan, a full-stack developer. It shows his projects, skills and background, and turns interested visitors into a next step: opening a project, downloading the resume, or sending a message.
+The personal portfolio of Minhajul Hasan, a full-stack developer. It shows his projects, skills and background, and turns interested visitors into a next step: opening a project, reading the services or resume, or sending a message.
 
 Success: a visitor from either audience can tell what he builds, see working proof, and act on it without hunting.
 
 ## Positioning
 
-A full-stack developer (MERN, Ruby on Rails, Astro and more; the site does not single out MERN) whose projects are shipped and inspectable: every project has a live site and its source code. He came to web development from an electrical engineering diploma.
+A full-stack developer in Bangladesh who builds websites for restaurants, cafés and small local businesses: menus, opening hours, WhatsApp or delivery-app ordering, two languages and local search. He also builds full-stack web apps (React, Node.js, Express, MongoDB, Ruby on Rails) when a project needs accounts, payments or a database. He came to web development from an electrical engineering diploma.
 
-Open: no sharper differentiator has been confirmed yet. Do not invent one.
+The niche is the differentiator (owner-confirmed). Its proof is the two Cyprus concept sites; do not claim restaurant clients beyond them.
 
 ## Operating Context
 
-- Visitors arrive from links on a resume, LinkedIn, GitHub or X, on desktop and phone.
-- They open live project demos and GitHub repositories in new tabs to judge the work.
-- They download the resume PDF (hosted on Google Drive) or send a message through the contact form.
+- Visitors arrive from search, AI assistants, LinkedIn, GitHub or X, on desktop and phone.
+- They open the live concept sites in new tabs to judge the work.
+- They read `/resume` ("Save as PDF" prints a one-page A4 copy via the print styles in `src/index.css`) or send a message through the contact form. The old Google Drive resume link returned 404 on 2026-12-13 and was removed.
 - The site is hosted on Vercel, with Vercel Analytics and Speed Insights installed.
 
 ## Capabilities and Constraints
 
-- Production URL: https://minhajhasan.vercel.app (no custom domain yet). `SITE_URL` in `src/seo.js` is the single place to change it.
+- Production URL: https://minhajhasan.vercel.app (no custom domain yet). `SITE_URL` in `src/site.js` is the single place to change it (page tags, structured data, `sitemap.xml`, `robots.txt` and the IndexNow script all read it).
 - Target market: clients in the UK, Europe and the US (owner's stated preference). Copy says "available for remote work with clients in the UK, Europe and the US"; it does not claim past clients there beyond the Cyprus projects.
-- Stack: React 18, Vite 5, Tailwind CSS 3, React Router 6. Every page is pre-rendered to HTML at build time (`src/entry-server.jsx`, `scripts/prerender.mjs`), with per-page titles, descriptions, canonical URLs, share images and structured data from `src/seo.js`, plus `sitemap.xml`, `robots.txt` and a real `404.html`.
-- Routes: `/`, `/projects`, `/projects/<slug>` (one case study per project), `/about-me`, `/skills`.
-- Projects live in `src/data/projects.json` (summary, features, stack, links). Each needs `public/work/<slug>.webp`, halftone masks `<slug>-dots.webp` and `<slug>-dots-ink.webp`, and a 1200x630 `<slug>-og.jpg`.
+- Stack: React 18, Vite 5, Tailwind CSS 3, React Router 6. Every page is pre-rendered to HTML at build time (`src/entry-server.jsx`, `scripts/prerender.mjs`), with per-page titles, descriptions, canonical URLs, share images, dates and structured data from `src/seo.js`, plus `sitemap.xml`, `robots.txt` and a real `404.html`. Each page and project carries an `updated` date (YYYY-MM-DD) that drives the sitemap `lastmod`, the structured data and the "Updated" line on project pages: change it when a page's content changes. After a deploy, `npm run indexnow` tells Bing which pages changed.
+- Routes: `/`, `/projects`, `/projects/<slug>` (one case study per project), `/services`, `/writing`, `/writing/<slug>`, `/about-me`, `/skills`, `/resume`. The build also writes `rss.xml` (full article text, used by dev.to's RSS import with the site as canonical).
+- Projects live in `src/data/projects.json` (summary, case-study `sections`, features, stack, links, `seo_title`, `built` month and `updated` date); skills in `src/data/skills.json`; articles in `src/data/posts.json` (title, one `accent` word, description, `published`, `updated`, related `project`) with bodies in `src/posts/<slug>.jsx` and code samples in `src/posts/snippets/*.txt` (imported with `?raw`). Articles are first person, and every technical claim must match the project's real code. Each needs `public/work/<slug>.webp`, halftone masks `<slug>-dots.webp` and `<slug>-dots-ink.webp`, and a 1200x630 `<slug>-og.jpg`.
 - Contact: form opens WhatsApp (+8801890228914) with the message filled in and also emails a copy through FormSubmit.
 - Role title: **full-stack developer** (updated by the owner: the site should not highlight MERN, since he can build in any stack).
+- Location: Bangladesh, stated at country level (owner-confirmed). Bangladesh is GMT+6 all year.
+- Pricing: not shown anywhere on the site (owner's choice).
 
 ## Brand Commitments
 
@@ -52,13 +54,13 @@ Open: no sharper differentiator has been confirmed yet. Do not invent one.
 
 ## Evidence on Hand
 
-- Five projects in `src/data/projects.json`, each with a live link: The Big Bad Wolf and Guido & The Goose (client restaurant websites in Cyprus), MedCampConnect (medical camp platform), Meet Up (video calling app), Share Dine (neighbourhood food sharing). Nomad Ventures was removed because its live site's images are broken.
-- Meet Up's repository is under another GitHub account (takbirgazi), so it is likely a team project. Minhajul's role in it is not confirmed.
-- Education: Diploma in Engineering (Electrical), Faridpur Polytechnic Institute; Complete Web Development course, Programming Hero.
-- Absent, do not fabricate: testimonials, client names, employers or work history, project metrics, years of experience.
+- Two projects in `src/data/projects.json`, both **concept websites built as pitches** to real Cyprus restaurants, not commissioned work (owner-confirmed): The Big Bad Wolf (Astro, four branches, Foody/Wolt links) and Guido & The Goose (static HTML/JS, WhatsApp ordering). Always label them "Concept website" and never call them client work or the restaurants' official sites. Their case-study facts come from the projects' own source code and notes (`~/Documents/Projects/TheBigBadWolfCyprus`, `~/Documents/Projects/guido&thegoose`).
+- MedCampConnect, Meet Up and Share Dine were removed in Dec 2026 as old practice projects (owner's decision). Nomad Ventures was removed earlier because its live site's images are broken.
+- Education: Diploma in Engineering (Electrical), Faridpur Polytechnic Institute, 2022; Complete Web Development course, Programming Hero, 2024.
+- Absent, do not fabricate: testimonials, client names, paying clients, employers or work history, project metrics, prices, years of experience.
 
 ## Product Principles
 
 1. **Serve both readers.** A hiring manager and a freelance client should each find proof and a clear next step quickly.
 2. **Proof over claims.** Live projects and source code carry the case. No experience counts, invented metrics or borrowed praise.
-3. **One identity everywhere.** Full-stack developer, stated the same way on every page.
+3. **One identity everywhere.** Full-stack developer in Bangladesh who builds websites for restaurants and small businesses, stated the same way on every page and profile.

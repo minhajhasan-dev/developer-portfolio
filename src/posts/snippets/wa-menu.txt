@@ -1,0 +1,8 @@
+// The menu on the page is the source of truth:
+// each dish already carries its name and price.
+const items = new Map();
+document.querySelectorAll(".pie").forEach((el) => {
+  const name = el.querySelector("h3").textContent.trim();
+  const price = parseFloat(el.querySelector(".price").textContent);
+  items.set(slug(name), { name, price });
+});

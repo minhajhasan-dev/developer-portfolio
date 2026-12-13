@@ -1,0 +1,11 @@
+// Index 0 = Sunday ... 6 = Saturday. [open, close] in 24-hour time.
+// A close time earlier than the open time means after midnight.
+const hours = [
+  ["12:00", "00:00"], // Sun
+  ["12:00", "00:00"], // Mon
+  ["12:00", "00:00"], // Tue
+  ["12:00", "00:00"], // Wed
+  ["12:00", "00:00"], // Thu
+  ["12:00", "01:00"], // Fri
+  ["12:00", "01:00"], // Sat
+];
