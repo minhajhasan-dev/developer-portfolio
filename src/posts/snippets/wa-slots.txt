@@ -1,0 +1,9 @@
+// Every 15 minutes, from opening time (or now) plus preparation time,
+// up to the last-orders cut-off before closing.
+const step = 15 * 60000;
+for (const session of upcomingSessions(now, 2)) {
+  let t = new Date(Math.max(+session.open, +now) + prepMinutes * 60000);
+  t = new Date(Math.ceil(t / step) * step);
+  const lastOrders = new Date(session.close - lastOrdersMinutes * 60000);
+  for (; t <= lastOrders; t = new Date(+t + step)) slots.push(new Date(t));
+}

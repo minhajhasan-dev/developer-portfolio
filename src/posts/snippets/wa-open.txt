@@ -1,0 +1,7 @@
+const url = `https://wa.me/${shopNumber}?text=${encodeURIComponent(message)}`;
+
+// Passing "noopener" would make window.open return null even when the tab
+// opened, so a blocked pop-up would look the same as a successful one.
+const win = window.open(url, "_blank");
+if (win) win.opener = null;
+else location.href = url;

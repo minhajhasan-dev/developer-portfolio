@@ -3,6 +3,14 @@ import { Link, useParams } from "react-router-dom";
 import projects from "../data/projects.json";
 import useInView from "../hooks/useInView";
 
+// "2026-12-12" -> "December 2026", the same at build time and in the browser.
+const monthYear = (date) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
 const ProjectDetail = () => {
   const { slug } = useParams();
   const [ref, inView, near] = useInView();
@@ -35,6 +43,8 @@ const ProjectDetail = () => {
           <p className="dim text-sm">
             {p.type}
             {p.location ? ` · ${p.location}` : ""}
+            {" · Updated "}
+            <time dateTime={p.updated}>{monthYear(p.updated)}</time>
           </p>
           <h1 className="display mt-3 text-6xl md:text-8xl">
             <span className="line">
@@ -93,8 +103,27 @@ const ProjectDetail = () => {
         </div>
       </div>
 
+      {p.sections?.map((s, i) => (
+        <section
+          key={s.title}
+          className={`${i === 0 ? "mt-16" : "mt-12"} grid gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:gap-10`}
+          aria-labelledby={`section-${i}`}
+        >
+          <h2 id={`section-${i}`} className="display text-3xl md:text-4xl lg:col-span-4">
+            {s.title}
+          </h2>
+          <div className="grid gap-5 text-lg lg:col-span-8">
+            {s.body.map((para) => (
+              <p key={para} className="measure">
+                {para}
+              </p>
+            ))}
+          </div>
+        </section>
+      ))}
+
       <section
-        className="mt-16 grid gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:gap-10"
+        className={`${p.sections?.length ? "mt-12" : "mt-16"} grid gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:gap-10`}
         aria-labelledby="features-title"
       >
         <h2 id="features-title" className="display text-3xl md:text-4xl lg:col-span-4">

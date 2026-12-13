@@ -1,8 +1,32 @@
-# React + Vite
+# Minhajul Hasan: portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The website of **Minhajul Hasan**, a full-stack developer in Bangladesh who builds websites for restaurants, cafés and small businesses, working remotely with clients in the UK, Europe and the US.
 
-Currently, two official plugins are available:
+**Live site:** https://minhajhasan.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- [Services](https://minhajhasan.vercel.app/services): what goes into a restaurant or small business website
+- [Projects](https://minhajhasan.vercel.app/projects): two concept websites for restaurants in Cyprus, with case studies
+- [Writing](https://minhajhasan.vercel.app/writing): how the ordering, opening hours and other features are built
+- [Resume](https://minhajhasan.vercel.app/resume)
+
+## How the site is built
+
+React 18, Vite 5, Tailwind CSS 3 and React Router 6. Every page is pre-rendered to static HTML at build time, so search engines and AI assistants read the full content without running JavaScript. Each page has its own title, description, canonical URL, share image and schema.org structured data (Person, WebSite, ProfilePage, Service, BlogPosting and more), and the build also writes `sitemap.xml`, `robots.txt`, `rss.xml` and a real `404.html`.
+
+```bash
+npm install
+npm run dev        # local development
+npm run build      # client build, server build, then pre-render every page
+npm run preview    # serve the built site
+npm run indexnow   # after a deploy: tell Bing which pages changed (-- --all for every page)
+```
+
+Where things live:
+
+- `src/site.js`: the production address, used everywhere
+- `src/seo.js`: titles, descriptions, dates and structured data for every page
+- `src/data/`: projects, skills and article metadata
+- `src/posts/`: article bodies
+- `scripts/prerender.mjs`: turns the built app into one HTML file per page, plus the sitemap, robots.txt and RSS feed
+
+Hosted on Vercel.

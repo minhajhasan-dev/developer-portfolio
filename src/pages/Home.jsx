@@ -3,9 +3,6 @@ import Portrait from "../components/Portrait";
 import ProjectCase from "../components/ProjectCase";
 import projects from "../data/projects.json";
 
-const RESUME_URL =
-  "https://drive.usercontent.google.com/download?id=1GLb33j1M7sOtm68VyYpGnHdzQQRFrpQJ&export=download";
-
 const stack = ["React", "Node.js", "Ruby on Rails", "Astro", "MongoDB", "Tailwind CSS", "Claude Code"];
 
 const Home = () => {
@@ -49,8 +46,9 @@ const Home = () => {
             className="enter dim measure mt-8 text-lg md:text-xl"
             style={{ "--d": "260ms" }}
           >
-            Minhajul Hasan, full-stack developer. Every project is
-            live and open to click.
+            I’m Minhajul Hasan, a full-stack developer in Bangladesh. I build
+            websites for restaurants, cafés and small businesses, working
+            remotely with clients in the UK, Europe and the US.
           </p>
           <div
             className="enter mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4"
@@ -59,9 +57,12 @@ const Home = () => {
             <Link to="/projects" unstable_viewTransition className="pill pill-primary">
               Open my work
             </Link>
-            <a href={RESUME_URL} download="Resume.pdf" className="textlink">
-              Download resume
-            </a>
+            <Link to="/services" unstable_viewTransition className="textlink">
+              What I build
+            </Link>
+            <Link to="/resume" unstable_viewTransition className="textlink">
+              Resume
+            </Link>
           </div>
         </div>
       </section>

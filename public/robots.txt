@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://minhajhasan.vercel.app/sitemap.xml

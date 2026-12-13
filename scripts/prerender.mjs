@@ -1,5 +1,5 @@
 // Turns the built single-page app into one real HTML file per page,
-// plus 404.html and sitemap.xml. Runs after both Vite builds.
+// plus 404.html, sitemap.xml, robots.txt and rss.xml. Runs after both Vite builds.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-const { render, indexablePaths, SITE_URL } = await import(
+const { render, renderPostBody, getSeo, indexablePaths, posts, FEED_TITLE, SITE_URL } = await import(
   pathToFileURL(path.join(root, "dist-ssr", "entry-server.js")).href
 );
 
@@ -35,12 +35,57 @@ for (const p of indexablePaths) {
 }
 write("404.html", page(await render("/404")));
 
-const today = new Date().toISOString().slice(0, 10);
+// lastmod is the date each page's content last changed (see src/seo.js),
+// not the build date: search engines ignore a lastmod that always moves.
+const lastmod = (p) => {
+  const { updated } = getSeo(p);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(updated || "")) {
+    throw new Error(`${p} needs an "updated" date in YYYY-MM-DD form, got ${updated}`);
+  }
+  return updated;
+};
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${indexablePaths
-  .map((p) => `  <url><loc>${p === "/" ? `${SITE_URL}/` : SITE_URL + p}</loc><lastmod>${today}</lastmod></url>`)
+  .map((p) => `  <url><loc>${p === "/" ? `${SITE_URL}/` : SITE_URL + p}</loc><lastmod>${lastmod(p)}</lastmod></url>`)
   .join("\n")}
 </urlset>
 `;
 write("sitemap.xml", sitemap);
+
+write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+
+// RSS for the articles. Full text in content:encoded, so readers and dev.to's
+// RSS import get the whole article, with each item's link as the original.
+const xml = (s) =>
+  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const cdata = (s) => `<![CDATA[${String(s).replace(/]]>/g, "]]]]><![CDATA[>")}]]>`;
+const items = [...posts]
+  .sort((a, b) => b.published.localeCompare(a.published))
+  .map((p) => {
+    const link = `${SITE_URL}/writing/${p.slug}`;
+    return `    <item>
+      <title>${xml(p.title)}</title>
+      <link>${link}</link>
+      <guid isPermaLink="true">${link}</guid>
+      <pubDate>${new Date(`${p.published}T00:00:00Z`).toUTCString()}</pubDate>
+      <description>${xml(p.description)}</description>
+      <content:encoded>${cdata(`<p>${xml(p.description)}</p>${renderPostBody(p.slug)}`)}</content:encoded>
+    </item>`;
+  })
+  .join("\n");
+write(
+  "rss.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>${xml(FEED_TITLE)}</title>
+    <link>${SITE_URL}/writing</link>
+    <description>How Minhajul Hasan builds websites for restaurants and small businesses.</description>
+    <language>en</language>
+    <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
+${items}
+  </channel>
+</rss>
+`
+);

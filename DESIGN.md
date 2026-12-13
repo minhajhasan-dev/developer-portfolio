@@ -145,6 +145,7 @@ Hairlines (`--line`) are the text colour at 16% (dark) or 18% (light) opacity: r
 
 **Display Font:** Gloock (400, self-hosted, Georgia fallback). A high-contrast, tight serif used with negative tracking.
 **Body Font:** Hanken Grotesk (variable 100 to 900, self-hosted, system sans fallback). Neutral and open so the serif holds the personality.
+**Code Font:** the system monospace stack (ui-monospace, SFMono-Regular, Menlo, Consolas, monospace), not self-hosted. Used only for code samples and inline code in articles (`.post`).
 
 ### Hierarchy
 - **Hero** (Gloock 400, clamp(2.3rem, 8.2vw, 6rem), 0.98, -0.025em): The home headline only, centred, two lines, balanced wrap.
@@ -180,7 +181,7 @@ Two shapes only: full pills (999px) for controls and round icon buttons, and sma
 - **Text link:** Ink text with a 2px accent underline offset 0.3em; hover turns the text accent.
 
 ### Navigation
-Wordmark in Gloock on the left, three nav links (Projects, About, Skills) centred-right, theme toggle and a Contact pill on the right. Current page is marked by a 2px accent underline and full-ink text; others sit in dim ink. A skip link appears on focus.
+Wordmark in Gloock on the left, five nav links (Projects, Services, Writing, About, Skills) centred-right, theme toggle and a Contact pill on the right. Current page is marked by a 2px accent underline and full-ink text; others sit in dim ink. A skip link appears on focus.
 
 ### Project case (signature)
 An article of a 7-column frame and a 5-column text block. The frame shows a halftone mask first and the colour image sits at 0 opacity, scaled 1.03. On hover, focus-within, or when the case reaches the viewport middle (`data-inview`), the image fades to 1 and settles to scale 1 while the dots fade to 0. Text block: tech list in dim small text joined by middle dots, Project Title, dim description, primary pill plus a text link to source. Dot masks are only loaded once the case is near the viewport.
@@ -190,6 +191,9 @@ Greyscale, slightly contrasted photo fading out at the bottom, with a pink dot m
 
 ### Inputs
 Underline-only fields: transparent, bottom hairline, 0.75rem vertical padding. Hover darkens the line to dim ink; focus turns it accent (the line replaces the outline). Labels are small, 600 weight, above the field. Status message sits beside the submit pill; errors use the accent colour.
+
+### Article (`/writing/<slug>`)
+Dim byline and date line, then the title as a Page Title stepped down (2.25rem / 3rem / 4.5rem) with one accent word, a lede at 1.125–1.25rem, and the body under a hairline. Body text follows the Body style capped at 62ch; h2 is Gloock 400 at clamp(1.75rem, 3.2vw, 2.5rem); links use the text-link underline; unordered lists use the accent dot from the feature list. Code blocks sit on the raised surface (`--bg-raise`) with a 1px hairline and the 10px frame radius, no shadow, scroll sideways and are keyboard-focusable. The article ends with a hairline and two links: the related project and the next article.
 
 ### Halftone devices
 `.dot-field` is a pure-CSS 45-degree lattice of accent dots (14px pitch) masked to an ellipse. `.dot-rule` is an 8px strip of dim dots (10px pitch) used as a section divider.

@@ -1,0 +1,27 @@
+const toMin = (hhmm) => {
+  const [h, m] = hhmm.split(":").map(Number);
+  return h * 60 + m;
+};
+
+function getStatus(week, { day, minutes } = cyprusNow()) {
+  // 1. Still inside yesterday's late shift?
+  const prev = week[(day + 6) % 7];
+  if (prev) {
+    const [o, c] = prev.map(toMin);
+    if (c < o && minutes < c) return { open: true, closes: prev[1] };
+  }
+  // 2. Today's opening hours.
+  const today = week[day];
+  if (today) {
+    const [o, c] = today.map(toMin);
+    const closesAfterMidnight = c <= o;
+    if (minutes >= o && (closesAfterMidnight || minutes < c)) return { open: true, closes: today[1] };
+    if (minutes < o) return { open: false, opens: today[0] };
+  }
+  // 3. Closed: find the next day with opening hours.
+  for (let i = 1; i <= 7; i++) {
+    const next = week[(day + i) % 7];
+    if (next) return { open: false, opens: next[0] };
+  }
+  return { open: false, opens: null };
+}
