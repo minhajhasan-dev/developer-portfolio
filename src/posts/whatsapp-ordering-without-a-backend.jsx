@@ -136,6 +136,29 @@ const WhatsAppOrdering = () => (
       because roads are rarely straight.
     </p>
 
+    <h2>WhatsApp’s October 2026 pricing change</h2>
+    <p>
+      On 1 October 2026, Meta{" "}
+      <a href="https://developers.facebook.com/docs/whatsapp/pricing/" target="_blank" rel="noopener noreferrer">
+        started charging again
+      </a>{" "}
+      for two kinds of WhatsApp Business Platform messages that had been free:
+      replies to customers beyond the first 1,000 a month per number, and
+      order updates sent within 24 hours of the customer’s last message.
+      Ordering tools that send automatic confirmations and “your order is on
+      its way” updates through the platform now pay for each one, on top of
+      their own subscription.
+    </p>
+    <p>
+      This setup doesn’t use the platform at all. The customer sends the order
+      from their own WhatsApp, and the shop replies by hand from its phone.
+      Meta doesn’t charge for messages customers send to businesses, and the
+      platform pricing covers its business API, not the WhatsApp Business app
+      on a phone. So the change adds nothing to the cost of ordering this way.
+      What you give up is automation: someone at the shop answers each order
+      by hand.
+    </p>
+
     <h2>The trade-offs</h2>
     <ul>
       <li>

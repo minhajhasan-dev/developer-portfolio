@@ -42,7 +42,7 @@ const Post = () => {
 
   return (
     <article className="mx-auto max-w-[84rem] px-5 pt-10 md:px-10 md:pt-16">
-      <Link to="/writing" unstable_viewTransition className="textlink text-sm">
+      <Link to="/writing" unstable_viewTransition className="textlink tap text-sm">
         All writing
       </Link>
 
@@ -56,7 +56,7 @@ const Post = () => {
             </>
           )}
         </p>
-        <h1 className="display mt-3 text-4xl sm:text-5xl md:text-7xl">
+        <h1 className="display mt-3 text-4xl sm:text-5xl md:text-6xl">
           <span className="line">
             <span>
               <Title title={p.title} accent={p.accent} />

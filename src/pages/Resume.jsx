@@ -45,10 +45,10 @@ const Resume = () => (
         web apps when a project needs accounts, payments or a database. I work
         remotely with clients in the UK, Europe and the US.
       </p>
-      <ul className="enter mt-5 flex flex-wrap gap-x-6 gap-y-2" style={{ "--d": "210ms" }} aria-label="Profiles">
+      <ul className="enter mt-5 flex flex-wrap gap-x-6 gap-y-6" style={{ "--d": "210ms" }} aria-label="Profiles">
         {profiles.map(([label, href]) => (
           <li key={label}>
-            <a href={href} target="_blank" rel="noopener noreferrer" className="textlink" aria-label={`${label}: ${bare(href)} (opens in a new tab)`}>
+            <a href={href} target="_blank" rel="noopener noreferrer" className="textlink tap" aria-label={`${label}: ${bare(href)} (opens in a new tab)`}>
               {bare(href)}
             </a>
           </li>
@@ -58,7 +58,7 @@ const Resume = () => (
         <button type="button" className="pill pill-primary" onClick={() => window.print()}>
           Save as PDF
         </button>
-        <a href="#contact" className="textlink">
+        <a href="#contact" className="textlink tap">
           Contact me
         </a>
       </div>

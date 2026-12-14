@@ -1,3 +1,5 @@
+import faqs from "./data/faqs.json";
+import pitch from "./data/pitch.json";
 import posts from "./data/posts.json";
 import projects from "./data/projects.json";
 import skills from "./data/skills.json";
@@ -108,14 +110,42 @@ const SERVICES = [
   areaServed: AREA_SERVED,
 }));
 
+// The Services page's questions and answers, as shown on the page.
+const SERVICES_FAQ = {
+  "@type": "FAQPage",
+  "@id": `${SITE_URL}/services#faq`,
+  mainEntity: faqs.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
+
+// The 30-second pitch film, on the home page and the Services page.
+const PITCH_VIDEO = {
+  "@type": "VideoObject",
+  "@id": `${SITE_URL}/services#pitch-video`,
+  name: pitch.title,
+  description: pitch.description,
+  thumbnailUrl: [`${SITE_URL}${pitch.base}/wide.webp`, `${SITE_URL}${pitch.base}/tall.webp`],
+  uploadDate: pitch.uploaded,
+  duration: `PT${pitch.duration}S`,
+  contentUrl: `${SITE_URL}${pitch.base}/wide.mp4`,
+  inLanguage: "en",
+  transcript: pitch.transcript.join("\n\n"),
+  creator: { "@id": PERSON_ID },
+  publisher: { "@id": PERSON_ID },
+};
+
 const pages = {
   "/": {
     title: "Minhajul Hasan | Restaurant & Small Business Website Developer",
     description:
       "Full-stack developer in Bangladesh building websites for restaurants, cafés and small businesses, with menus, online ordering and local search. Remote, for UK, EU and US clients.",
-    updated: latest("2026-12-13", lastProjectUpdate),
+    updated: latest("2026-12-15", lastProjectUpdate),
     pageType: "WebPage",
-    page: { about: { "@id": PERSON_ID } },
+    page: { about: { "@id": PERSON_ID }, video: { "@id": PITCH_VIDEO["@id"] } },
+    nodes: [PITCH_VIDEO],
   },
   "/projects": {
     title: "Projects | Restaurant Website Concepts by Minhajul Hasan",
@@ -162,11 +192,14 @@ const pages = {
     title: "Websites for Restaurants, Cafés & Small Businesses | Minhajul Hasan",
     description:
       "Websites for restaurants, cafés, bakeries, takeaways, bars and other small businesses: menus, WhatsApp and delivery-app ordering, opening hours, two languages and local search.",
-    updated: "2026-12-13",
+    updated: "2026-12-15",
     pageType: "WebPage",
     crumbs: [["Services", "/services"]],
-    page: { about: SERVICES.map((s) => ({ "@id": s["@id"] })) },
-    nodes: SERVICES,
+    page: {
+      about: SERVICES.map((s) => ({ "@id": s["@id"] })),
+      video: { "@id": PITCH_VIDEO["@id"] },
+    },
+    nodes: [...SERVICES, SERVICES_FAQ, PITCH_VIDEO],
   },
   "/resume": {
     title: "Resume | Minhajul Hasan, Full-stack Developer",
@@ -251,7 +284,12 @@ for (const p of projects) {
 for (const p of posts) {
   const path = `/writing/${p.slug}`;
   const articleId = `${url(path)}#article`;
-  const image = p.project ? `${SITE_URL}/work/${p.project}-og.jpg` : DEFAULT_IMAGE;
+  // An article's own share card, else its project's, else the site's.
+  const image = p.image
+    ? `${SITE_URL}${p.image}`
+    : p.project
+      ? `${SITE_URL}/work/${p.project}-og.jpg`
+      : DEFAULT_IMAGE;
   pages[path] = {
     title: `${p.title} | Minhajul Hasan`,
     description: p.description,

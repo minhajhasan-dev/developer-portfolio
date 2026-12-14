@@ -70,10 +70,10 @@ const AboutMe = () => (
           ))}
         </dl>
         <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-          <Link to="/services" unstable_viewTransition className="textlink">
+          <Link to="/services" unstable_viewTransition className="textlink tap">
             What I build for businesses
           </Link>
-          <Link to="/resume" unstable_viewTransition className="textlink">
+          <Link to="/resume" unstable_viewTransition className="textlink tap">
             Resume
           </Link>
         </div>

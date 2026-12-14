@@ -22,7 +22,7 @@ const Portrait = ({ resolve = false, eager = false, className = "" }) => {
         />
       </div>
       <img
-        src="/minhaj.png"
+        src="/minhaj.webp"
         alt={resolve ? "Minhajul Hasan" : ""}
         width="490"
         height="509"

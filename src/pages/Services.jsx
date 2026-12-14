@@ -1,4 +1,9 @@
 import { Link } from "react-router-dom";
+import PitchVideo from "../components/PitchVideo";
+import faqs from "../data/faqs.json";
+import posts from "../data/posts.json";
+
+const ownerPosts = posts.filter((p) => p.audience === "owners");
 
 const audiences = [
   ["Restaurants and pizzerias", "The menu, opening hours, directions and a way to order, in the languages your customers speak."],
@@ -58,40 +63,8 @@ const steps = [
   ["It goes live on your domain", "Then I submit it to Google and Bing so it gets found sooner."],
 ];
 
-const faqs = [
-  [
-    "Do I need a website if I’m already on Google Maps, Instagram and delivery apps?",
-    "Those are worth keeping, but each one shows only part of the picture, and you don’t control how. A website is the one place with your full menu, your real hours, every branch and every way to order, in your own words. Google and AI assistants read it too, which helps them get your details right.",
-  ],
-  [
-    "Can customers order through the website?",
-    "Yes, in two ways. Each branch can link to the delivery apps you already use, such as Foody or Wolt. Or customers build an order on your site and send it to your WhatsApp as a ready-written message, with no ordering platform and no commission, and you confirm it there.",
-  ],
-  [
-    "Can the website be in two languages?",
-    "Yes. Both of my Cyprus concept sites work in English and Greek. When people search in both languages, each language gets its own address and tags, so Google shows them the right one.",
-  ],
-  [
-    "Will my website show up on Google?",
-    "Nobody can honestly promise a position on Google. What I can do is make your details easy for search engines and AI assistants to read: your address, opening hours and cuisine as structured data for each location, clear titles and descriptions in each language, and a sitemap.",
-  ],
-  [
-    "Can I update my opening hours and specials myself?",
-    "Yes. Opening hours, holiday closures, sold-out dishes and daily specials live in one settings file, laid out so you can change a value without touching anything else.",
-  ],
-  [
-    "Can you work with a business in the UK, Europe or the US from Bangladesh?",
-    "Yes, I work remotely. Bangladesh is on GMT+6 all year, so I’m 5–6 hours ahead of the UK and 4–5 hours ahead of Central Europe: your morning is my afternoon. With the US East Coast I’m 10–11 hours ahead, so we’d talk in your morning and my evening.",
-  ],
-  [
-    "Do you only build restaurant websites?",
-    "No. Restaurants and small businesses are my focus, but I’m a full-stack developer. I also build web apps with React, Node.js, Express and MongoDB, or with Ruby on Rails, when a project needs accounts, payments or a database.",
-  ],
-  [
-    "How do we start?",
-    "Send me a message through the form below or on WhatsApp. Tell me about your business, share your Google Maps or Instagram link, and say what you want the website to do.",
-  ],
-];
+// The questions live in src/data/faqs.json, which also feeds the FAQ
+// structured data in src/seo.js.
 
 const sectionClass = "grid gap-6 border-t border-line pt-8 lg:grid-cols-12";
 
@@ -115,13 +88,28 @@ const Services = () => (
         <a href="#contact" className="pill pill-primary">
           Tell me about your business
         </a>
-        <Link to="/projects" unstable_viewTransition className="textlink">
+        <Link to="/projects" unstable_viewTransition className="textlink tap">
           See the concept sites
         </Link>
       </div>
     </header>
 
     <div className="mt-20 grid gap-16">
+      <section id="pitch" className={sectionClass} aria-labelledby="pitch-title">
+        <div className="lg:col-span-3">
+          <h2 id="pitch-title" className="display text-3xl md:text-4xl">
+            The <span className="whitespace-nowrap">30-second</span> version
+          </h2>
+          <p className="dim mt-3 max-w-[34ch]">
+            Why a restaurant needs a website of its own, told through my two
+            concept sites in Cyprus. With sound and captions.
+          </p>
+        </div>
+        <div className="lg:col-span-9">
+          <PitchVideo />
+        </div>
+      </section>
+
       <section className={sectionClass} aria-labelledby="who-title">
         <h2 id="who-title" className="display text-3xl md:text-4xl lg:col-span-3">
           Who I build for
@@ -179,13 +167,42 @@ const Services = () => (
           Questions owners ask
         </h2>
         <div className="grid gap-10 lg:col-span-9">
-          {faqs.map(([q, a]) => (
+          {faqs.map(({ q, a, more }) => (
             <div key={q}>
               <h3 className="display text-2xl">{q}</h3>
-              <p className="measure mt-2">{a}</p>
+              <p className="measure mt-2">
+                {a}
+                {more && (
+                  <>
+                    {" "}
+                    <Link to={more.to} unstable_viewTransition className="textlink">
+                      {more.label}
+                    </Link>
+                  </>
+                )}
+              </p>
             </div>
           ))}
         </div>
+      </section>
+
+      <section className={sectionClass} aria-labelledby="reading-title">
+        <h2 id="reading-title" className="display text-3xl md:text-4xl lg:col-span-3">
+          Reading for owners
+        </h2>
+        <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:col-span-9">
+          {ownerPosts.map((p) => (
+            <li key={p.slug}>
+              <Link
+                to={`/writing/${p.slug}`}
+                unstable_viewTransition
+                className="display text-2xl text-ink no-underline transition-colors hover:text-accent"
+              >
+                {p.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   </div>

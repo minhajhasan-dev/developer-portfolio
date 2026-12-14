@@ -1,0 +1,23 @@
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: `${site.name} Cyprus`,
+  url: new URL('/', Astro.site).href,
+  subOrganization: branches.map((b) => ({
+    '@type': 'Restaurant',
+    name: `${site.name} ${b.city.en}`,
+    servesCuisine: site.cuisine,
+    menu: new URL('/menu', Astro.site).href,
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.mapsQuery)}`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: b.street.en,
+      addressLocality: b.area?.en === 'Strovolos' ? 'Strovolos' : b.city.en,
+      addressCountry: 'CY',
+    },
+    openingHoursSpecification: b.hours.flatMap((h, i) =>
+      h ? [{ '@type': 'OpeningHoursSpecification', dayOfWeek: dayNames[i], opens: h[0], closes: h[1] }] : [],
+    ),
+    // … plus priceRange, telephone and acceptsReservations
+  })),
+};

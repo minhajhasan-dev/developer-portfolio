@@ -11,6 +11,7 @@ import { routes } from "./routes/Routes.jsx";
 import { FEED_TITLE, getSeo, indexablePaths, posts, renderHead, SITE_URL } from "./seo";
 
 export { FEED_TITLE, getSeo, indexablePaths, posts, SITE_URL };
+export { WHATSAPP_URL } from "./site";
 
 // Renders one URL to HTML at build time.
 export async function render(pathname) {

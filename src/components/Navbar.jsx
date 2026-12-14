@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 
@@ -13,9 +13,32 @@ const links = [
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const toggleRef = useRef(null);
+  const menuRef = useRef(null);
 
   // Close the mobile menu after navigating.
   useEffect(() => setOpen(false), [pathname]);
+
+  // While it's open, Escape closes it (and returns focus to the toggle), and
+  // so does a tap or click anywhere outside it.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    const onPointer = (e) => {
+      if (menuRef.current?.contains(e.target) || toggleRef.current?.contains(e.target)) return;
+      setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
 
   return (
     <header className="vt-header relative z-20 mx-auto flex max-w-[84rem] items-center justify-between gap-4 px-5 py-5 md:px-10">
@@ -23,7 +46,7 @@ const Navbar = () => {
         Minhajul Hasan
       </NavLink>
 
-      <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+      <nav aria-label="Main" className="hidden items-center gap-5 md:flex lg:gap-8">
         {links.map((l) => (
           <NavLink key={l.to} to={l.to} unstable_viewTransition className="navlink">
             {l.label}
@@ -37,6 +60,7 @@ const Navbar = () => {
           Contact
         </a>
         <button
+          ref={toggleRef}
           type="button"
           className="pill pill-quiet md:hidden"
           aria-expanded={open}
@@ -49,6 +73,7 @@ const Navbar = () => {
 
       {open && (
         <nav
+          ref={menuRef}
           id="mobile-menu"
           aria-label="Mobile"
           className="absolute left-5 right-5 top-full flex flex-col gap-1 rounded-2xl border border-line bg-bg p-4 md:hidden"
