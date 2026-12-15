@@ -82,7 +82,7 @@ const Services = () => (
         I’m Minhajul Hasan, a full-stack developer in Bangladesh. I build
         websites for restaurants, cafés, bakeries, takeaways and other small
         local businesses, working remotely with owners in the UK, Europe, the
-        US and beyond.
+        US, Canada and Australia.
       </p>
       <div className="enter mt-8 flex flex-wrap items-center gap-x-8 gap-y-4" style={{ "--d": "240ms" }}>
         <a href="#contact" className="pill pill-primary">
@@ -160,6 +160,12 @@ const Services = () => (
             </li>
           ))}
         </ol>
+        <p className="dim measure lg:col-span-9 lg:col-start-4">
+          Based in Bangladesh, I work online with restaurants and small
+          businesses in the UK, Ireland, Germany, the Netherlands, Cyprus, the
+          US, Canada and Australia. Everything happens over WhatsApp and video
+          call, so distance doesn’t slow a project down.
+        </p>
       </section>
 
       <section className={sectionClass} aria-labelledby="faq-title">

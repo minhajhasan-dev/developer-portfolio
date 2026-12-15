@@ -38,7 +38,7 @@ const PERSON = {
   image: `${SITE_URL}/minhaj.png`,
   jobTitle: "Full-stack Developer",
   description:
-    "Full-stack developer in Bangladesh who builds websites for restaurants, cafés and small businesses, working remotely with clients in the UK, Europe, the US and beyond.",
+    "Full-stack developer in Bangladesh who builds websites for restaurants, cafés and small businesses, working remotely with clients in the UK, Europe, the US, Canada and Australia.",
   homeLocation: { "@type": "Country", name: "Bangladesh" },
   knowsAbout: [
     "Full-stack web development",
@@ -170,7 +170,7 @@ const pages = {
   "/about-me": {
     title: "About Minhajul Hasan | Full-stack Developer",
     description:
-      "Minhajul Hasan is a full-stack developer in Bangladesh who builds websites for restaurants and small businesses, working remotely with clients in the UK, Europe, the US and beyond.",
+      "Minhajul Hasan is a full-stack developer in Bangladesh who builds websites for restaurants and small businesses, working remotely with clients in the UK, Europe, the US, Canada and Australia.",
     updated: "2026-12-13",
     pageType: "ProfilePage",
     crumbs: [["About", "/about-me"]],
@@ -204,7 +204,7 @@ const pages = {
   "/resume": {
     title: "Resume | Minhajul Hasan, Full-stack Developer",
     description:
-      "Resume of Minhajul Hasan, a full-stack developer in Bangladesh: projects, skills and education. Remote, for clients in the UK, Europe, the US and beyond.",
+      "Resume of Minhajul Hasan, a full-stack developer in Bangladesh: projects, skills and education. Remote, for clients in the UK, Europe, the US, Canada and Australia.",
     updated: "2026-12-13",
     pageType: "WebPage",
     crumbs: [["Resume", "/resume"]],

@@ -51,7 +51,7 @@ const Home = () => {
           >
             I’m Minhajul Hasan, a full-stack developer in Bangladesh. I build
             websites for restaurants, cafés and small businesses, working
-            remotely with clients in the UK, Europe, the US and beyond.
+            remotely with clients in the UK, Europe, the US, Canada and Australia.
           </p>
           <div
             className="enter mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4"

@@ -1,6 +1,6 @@
 # Minhajul Hasan: portfolio
 
-The website of **Minhajul Hasan**, a full-stack developer in Bangladesh who builds websites for restaurants, cafés and small businesses, working remotely with clients in the UK, Europe, the US and beyond.
+The website of **Minhajul Hasan**, a full-stack developer in Bangladesh who builds websites for restaurants, cafés and small businesses, working remotely with clients in the UK, Europe, the US, Canada and Australia.
 
 **Live site:** https://minhajhasan.com
 

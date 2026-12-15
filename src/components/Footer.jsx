@@ -67,8 +67,8 @@ const Footer = () => {
           </h2>
           <p className="dim measure mt-6">
             Tell me what you have in mind, for a role or a project. I’m
-            available for remote work with clients in the UK, Europe, the US
-            and beyond. Messages open in WhatsApp, ready to send.
+            available for remote work with clients in the UK, Europe, the US,
+            Canada and Australia. Messages open in WhatsApp, ready to send.
           </p>
           <a
             href={WHATSAPP_URL}
