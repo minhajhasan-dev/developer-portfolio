@@ -1,12 +1,66 @@
 [
   {
+    "slug": "restaurant-website-checklist",
+    "title": "What every restaurant website needs: a 20-point checklist",
+    "accent": "checklist",
+    "description": "Hours, menu, allergens, ordering, speed on a phone, and being found on Google and in AI search: the checklist I work through when I build a restaurant website, with a score you can tick off for yours.",
+    "published": "2026-12-15",
+    "updated": "2026-12-15",
+    "project": "guido-the-goose",
+    "audience": "owners",
+    "image": "/writing/restaurant-website-checklist-og.jpg"
+  },
+  {
+    "slug": "does-a-small-business-need-a-website",
+    "title": "Does a small business still need a website in 2026?",
+    "accent": "website",
+    "description": "If customers already find you on Google Maps and Instagram, why pay for a website? Three things changed: what people do after reading reviews, AI recommendations, and who really owns your accounts.",
+    "published": "2026-12-15",
+    "updated": "2026-12-15",
+    "audience": "owners",
+    "image": "/writing/does-a-small-business-need-a-website-og.jpg"
+  },
+  {
+    "slug": "will-chatgpt-recommend-your-restaurant",
+    "title": "Will ChatGPT recommend your restaurant? What AI search reads",
+    "accent": "ChatGPT",
+    "description": "About one US diner in five has asked AI where to eat, and the answer names only a few places. What ChatGPT and Google’s AI Mode read about a restaurant, and six website fixes that help.",
+    "published": "2026-12-15",
+    "updated": "2026-12-15",
+    "project": "the-big-bad-wolf",
+    "audience": "owners",
+    "image": "/writing/will-chatgpt-recommend-your-restaurant-og.jpg"
+  },
+  {
+    "slug": "delivery-app-commission-calculator",
+    "title": "Delivery app commission: what 30% really costs a restaurant",
+    "accent": "30%",
+    "description": "Uber Eats charges UK restaurants 30% of each delivered order and 13% for pickup. A free calculator for what any app’s commission costs you a year, and which orders to move to your own website.",
+    "published": "2026-12-15",
+    "updated": "2026-12-15",
+    "project": "guido-the-goose",
+    "audience": "owners",
+    "image": "/writing/delivery-app-commission-calculator-og.jpg"
+  },
+  {
+    "slug": "ai-crawlers-dont-run-javascript",
+    "title": "AI crawlers don’t run JavaScript: how I pre-render a React site",
+    "accent": "JavaScript",
+    "description": "OpenAI’s and Anthropic’s crawlers read the HTML your server sends and don’t run your JavaScript. How I pre-render every page of a React and Vite site to static HTML, without moving to Next.js.",
+    "published": "2026-12-15",
+    "updated": "2026-12-15",
+    "audience": "developers",
+    "image": "/writing/ai-crawlers-dont-run-javascript-og.jpg"
+  },
+  {
     "slug": "whatsapp-ordering-without-a-backend",
     "title": "WhatsApp ordering for a restaurant website, without a backend",
     "accent": "WhatsApp",
     "description": "How a static restaurant website can take pickup and delivery orders: a basket in the browser, time slots from the opening hours, and a ready-written order sent to the shop's WhatsApp. No server, no database, no ordering platform.",
     "published": "2026-12-13",
-    "updated": "2026-12-13",
-    "project": "guido-the-goose"
+    "updated": "2026-12-15",
+    "project": "guido-the-goose",
+    "audience": "owners"
   },
   {
     "slug": "open-now-after-midnight",
@@ -15,6 +69,7 @@
     "description": "A live open or closed label for a restaurant website that stays right after midnight and for visitors in other time zones, using Intl.DateTimeFormat and a check for yesterday's late shift.",
     "published": "2026-12-13",
     "updated": "2026-12-13",
-    "project": "the-big-bad-wolf"
+    "project": "the-big-bad-wolf",
+    "audience": "owners"
   }
 ]

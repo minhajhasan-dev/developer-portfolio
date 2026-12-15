@@ -2,9 +2,9 @@ import { useState } from "react";
 import { FaFacebook, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { FaSquareXTwitter } from "react-icons/fa6";
 import { IoLogoGithub } from "react-icons/io";
+import { WHATSAPP_NUMBER, WHATSAPP_URL } from "../site";
 
 const FORM_ID = "349424b3fe6dc850d83efe4d81c901a4";
-const WHATSAPP_NUMBER = "8801890228914";
 
 const socials = [
   { href: "https://github.com/minhajhasan-dev", label: "GitHub", Icon: IoLogoGithub },
@@ -15,6 +15,8 @@ const socials = [
 
 const Footer = () => {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  // Set when the browser blocked the WhatsApp tab: the link to open it by hand.
+  const [blockedUrl, setBlockedUrl] = useState(null);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -32,11 +34,13 @@ const Footer = () => {
     ]
       .filter((line) => line !== null)
       .join("\n");
-    window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    // With "noopener", window.open returns null even when the tab opens, so a
+    // blocked pop-up (common in in-app browsers) couldn't be told apart.
+    // Opening without it and clearing opener keeps the same protection.
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    const tab = window.open(url, "_blank");
+    if (tab) tab.opener = null;
+    setBlockedUrl(tab ? null : url);
 
     // Keep the email copy as well.
     setStatus("sending");
@@ -67,7 +71,7 @@ const Footer = () => {
             US. Messages open in WhatsApp, ready to send.
           </p>
           <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="pill pill-quiet mt-8"
@@ -122,18 +126,37 @@ const Footer = () => {
               {status === "sending" ? "Sending…" : "Send message"}
             </button>
             <p role="status" aria-live="polite" className="text-sm">
-              {status === "sent" && (
-                <span>
-                  WhatsApp is open with your message. Press send there to
-                  deliver it. A copy was also emailed.
-                </span>
-              )}
-              {status === "error" && (
-                <span className="accent">
-                  The email copy didn’t send. Your WhatsApp message is still
-                  ready in the other tab.
-                </span>
-              )}
+              {status === "sent" &&
+                (blockedUrl ? (
+                  <span>
+                    Your message was emailed. Your browser blocked WhatsApp, so{" "}
+                    <a href={blockedUrl} target="_blank" rel="noopener noreferrer" className="textlink">
+                      open WhatsApp with your message
+                    </a>{" "}
+                    to send it there too.
+                  </span>
+                ) : (
+                  <span>
+                    WhatsApp is open with your message. Press send there to
+                    deliver it. A copy was also emailed.
+                  </span>
+                ))}
+              {status === "error" &&
+                (blockedUrl ? (
+                  <span className="accent">
+                    Your message didn’t send, and your browser blocked
+                    WhatsApp.{" "}
+                    <a href={blockedUrl} target="_blank" rel="noopener noreferrer" className="textlink">
+                      Open WhatsApp with your message
+                    </a>{" "}
+                    instead.
+                  </span>
+                ) : (
+                  <span className="accent">
+                    The email copy didn’t send. Your WhatsApp message is still
+                    ready in the other tab.
+                  </span>
+                ))}
             </p>
           </div>
         </form>

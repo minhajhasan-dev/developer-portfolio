@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import PitchVideo from "../components/PitchVideo";
 import Portrait from "../components/Portrait";
+import PostList from "../components/PostList";
 import ProjectCase from "../components/ProjectCase";
+import posts from "../data/posts.json";
 import projects from "../data/projects.json";
 
 const stack = ["React", "Node.js", "Ruby on Rails", "Astro", "MongoDB", "Tailwind CSS", "Claude Code"];
@@ -57,23 +60,30 @@ const Home = () => {
             <Link to="/projects" unstable_viewTransition className="pill pill-primary">
               Open my work
             </Link>
-            <Link to="/services" unstable_viewTransition className="textlink">
+            <Link to="/services" unstable_viewTransition className="textlink tap">
               What I build
             </Link>
-            <Link to="/resume" unstable_viewTransition className="textlink">
+            <Link to="/resume" unstable_viewTransition className="textlink tap">
               Resume
             </Link>
           </div>
         </div>
       </section>
 
+      {/* The 30-second pitch, right under the thesis */}
+      <section id="pitch" className="mx-auto max-w-[84rem] px-5 md:px-10" aria-label="The 30-second pitch">
+        <div className="mx-auto max-w-[60rem]">
+          <PitchVideo />
+        </div>
+      </section>
+
       {/* Selected work */}
-      <section className="mx-auto max-w-[84rem] px-5 md:px-10" aria-labelledby="work-title">
+      <section className="mx-auto mt-28 max-w-[84rem] px-5 md:px-10" aria-labelledby="work-title">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-4">
           <h2 id="work-title" className="display scroll-line text-4xl md:text-6xl">
             Recent work
           </h2>
-          <Link to="/projects" unstable_viewTransition className="textlink">
+          <Link to="/projects" unstable_viewTransition className="textlink tap">
             All projects
           </Link>
         </div>
@@ -82,6 +92,19 @@ const Home = () => {
             <ProjectCase key={p.slug} project={p} flip={i % 2 === 1} eager={i === 0} />
           ))}
         </div>
+      </section>
+
+      {/* Latest writing */}
+      <section className="mx-auto mt-40 max-w-[84rem] px-5 md:px-10" aria-labelledby="writing-title">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <h2 id="writing-title" className="display scroll-line text-4xl md:text-6xl">
+            Latest writing
+          </h2>
+          <Link to="/writing" unstable_viewTransition className="textlink tap">
+            All writing
+          </Link>
+        </div>
+        <PostList posts={posts.slice(0, 3)} headingLevel={3} compact />
       </section>
 
       {/* Stack */}
@@ -98,10 +121,10 @@ const Home = () => {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-              <Link to="/skills" unstable_viewTransition className="textlink">
+              <Link to="/skills" unstable_viewTransition className="textlink tap">
                 What I work with
               </Link>
-              <Link to="/about-me" unstable_viewTransition className="textlink">
+              <Link to="/about-me" unstable_viewTransition className="textlink tap">
                 About me
               </Link>
             </div>

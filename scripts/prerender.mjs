@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-const { render, renderPostBody, getSeo, indexablePaths, posts, FEED_TITLE, SITE_URL } = await import(
+const { render, renderPostBody, getSeo, indexablePaths, posts, FEED_TITLE, SITE_URL, WHATSAPP_URL } = await import(
   pathToFileURL(path.join(root, "dist-ssr", "entry-server.js")).href
 );
 
@@ -54,6 +54,36 @@ ${indexablePaths
 write("sitemap.xml", sitemap);
 
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+
+// llms.txt: a plain-text map of the site for AI assistants (llmstxt.org),
+// built from the same titles and descriptions as the pages.
+const link = (p) => {
+  const { title, description } = getSeo(p);
+  return `- [${title.split(" | ")[0]}](${p === "/" ? `${SITE_URL}/` : SITE_URL + p}): ${description}`;
+};
+const pagesIn = (prefix) => indexablePaths.filter((p) => p.startsWith(prefix));
+write(
+  "llms.txt",
+  `# Minhajul Hasan
+
+> ${getSeo("/").description}
+
+Minhajul Hasan is a full-stack developer in Bangladesh. He builds websites for restaurants, cafés, bakeries, takeaways, bars and other small local businesses: menus, opening hours, WhatsApp or delivery-app ordering, two languages and local search. He also builds full-stack web apps with React, Node.js, Express, MongoDB or Ruby on Rails. He works remotely with clients in the UK, Europe and the US. His two restaurant projects are concept websites built as pitches, not client work.
+
+## Hire or contact
+
+${["/services", "/about-me", "/resume"].map(link).join("\n")}
+- [WhatsApp](${WHATSAPP_URL}): Message Minhajul directly.
+
+## Projects
+
+${[...pagesIn("/projects")].map(link).join("\n")}
+
+## Writing
+
+${pagesIn("/writing").map(link).join("\n")}
+`
+);
 
 // RSS for the articles. Full text in content:encoded, so readers and dev.to's
 // RSS import get the whole article, with each item's link as the original.

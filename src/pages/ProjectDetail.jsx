@@ -34,7 +34,7 @@ const ProjectDetail = () => {
 
   return (
     <article className="mx-auto max-w-[84rem] px-5 pt-10 md:px-10 md:pt-16">
-      <Link to="/projects" unstable_viewTransition className="textlink text-sm">
+      <Link to="/projects" unstable_viewTransition className="textlink tap text-sm">
         All projects
       </Link>
 
@@ -67,7 +67,7 @@ const ProjectDetail = () => {
               href={p.github_link}
               target="_blank"
               rel="noopener noreferrer"
-              className="textlink"
+              className="textlink tap"
               aria-label={`Source on GitHub: ${p.project_name} (opens in a new tab)`}
             >
               Source on GitHub

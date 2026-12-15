@@ -1,0 +1,12 @@
+const page = ({ html, head }) =>
+  template
+    .replace("<!--app-head-->", head)
+    .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+
+console.log("Pre-rendering:");
+for (const p of indexablePaths) {
+  const result = await render(p);
+  if (result.status !== 200) throw new Error(`${p} rendered with status ${result.status}`);
+  write(p === "/" ? "index.html" : `${p.slice(1)}.html`, page(result));
+}
+write("404.html", page(await render("/404")));

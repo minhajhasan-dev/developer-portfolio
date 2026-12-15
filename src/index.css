@@ -37,6 +37,9 @@
   --accent-ink: #0b0a14;
   --dot: #ece7dc;
   --dot-alpha: 0.78;
+  /* Text set over the pitch film, which is dark in both themes. */
+  --film-ink: #ece7dc;
+  --film-ground: rgb(11 10 20 / 0.82);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -87,6 +90,13 @@ textarea {
 }
 
 @layer base {
+  /* No single word left alone on a paragraph's last line. */
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
@@ -192,6 +202,13 @@ textarea {
 .textlink:hover {
   color: var(--accent);
 }
+/* A standalone text link with a 44px-tall tap area. The padding is taken
+   back by negative margins, so nothing around it moves. */
+.tap {
+  display: inline-block;
+  padding-block: 0.75rem;
+  margin-block: -0.75rem;
+}
 
 .navlink {
   position: relative;
@@ -237,12 +254,6 @@ textarea {
 }
 .dots[style*="--dots"] {
   background: var(--dot);
-}
-.dots-contain {
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-position: bottom;
-  mask-position: bottom;
 }
 
 /* Pure-CSS halftone field: a 45-degree lattice, like the raster screens */
@@ -344,6 +355,207 @@ textarea {
 .case[data-inview="true"] .case-frame .dots {
   opacity: 0;
   transition: opacity 0.7s ease 0.3s;
+}
+
+/* ---------- Pitch video: a halftone poster, then the film ---------- */
+/* Portrait cut on phones, held to 80% of the screen height; 16:9 from md. */
+.pitch-frame {
+  aspect-ratio: 9 / 16;
+  width: min(100%, calc(80svh * 9 / 16));
+  margin-inline: auto;
+}
+.pitch-frame .dots {
+  --dots: var(--dots-tall);
+  --dots-ink: var(--dots-ink-tall);
+}
+@media (min-width: 768px) {
+  /* Held to 85% of the screen height, so a phone on its side or a short
+     laptop screen still shows the whole film. */
+  .pitch-frame {
+    aspect-ratio: 16 / 9;
+    width: min(100%, calc(85svh * 16 / 9));
+  }
+  .pitch-frame .dots {
+    --dots: var(--dots-wide);
+    --dots-ink: var(--dots-ink-wide);
+  }
+}
+.pitch-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* The frame clips its children, so the focus ring sits inside the player. */
+.pitch-frame video:focus-visible {
+  outline-offset: -3px;
+}
+.pitch-poster {
+  position: absolute;
+  inset: 0;
+}
+.pitch-frame[data-state="preview"] .pitch-poster,
+.pitch-frame[data-state="playing"] .pitch-poster,
+.pitch-frame[data-state="ended"] .pitch-poster {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+.pitch-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 1.25rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+@media (min-width: 768px) {
+  .pitch-play {
+    padding: 2rem;
+  }
+}
+.pitch-frame[data-state="loading"] .pitch-play {
+  cursor: progress;
+}
+.pitch-play:focus-visible {
+  outline: none;
+}
+.pitch-play:focus-visible .pill {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+/* Over a picture the pill stays solid; the glyph nudges instead. */
+.pitch-play .pill-primary,
+.pitch-play:hover .pill-primary,
+.pitch-controls .pill-primary:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.pitch-play:hover .pill svg,
+.pitch-controls .pill:hover svg {
+  transform: translateX(2px);
+}
+
+/* Silent preview: captions above a row of controls, a progress line below. */
+.pitch-frame[data-state="preview"] video {
+  cursor: pointer;
+}
+.pitch-controls {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.pitch-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.pitch-icon:hover {
+  border-color: var(--ink);
+}
+.pitch-caption {
+  position: absolute;
+  left: 50%;
+  bottom: calc(1.25rem + 2.75rem + 0.9rem);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: pre-line;
+  pointer-events: none;
+}
+.pitch-caption span {
+  padding: 0.15em 0.5em;
+  background: var(--film-ground);
+  color: var(--film-ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.pitch-progress {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+  transition: transform 0.3s linear;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .pitch-controls {
+    left: 2rem;
+    bottom: 2rem;
+  }
+  .pitch-caption {
+    bottom: calc(2rem + 2.75rem + 1.1rem);
+    font-size: 1.125rem;
+  }
+}
+.pitch-play:active .pill {
+  transform: scale(0.97);
+}
+.pitch-end {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  /* Solid, so the film's own end card doesn't ghost through. */
+  background: var(--bg-raise);
+  animation: fade 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.pitch-note {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1rem 1.25rem;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  font-size: 0.95rem;
+}
+.pitch-transcript summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-block: 0.75rem;
+  margin-block: -0.75rem;
+  list-style: none;
+  cursor: pointer;
+}
+.pitch-transcript summary::-webkit-details-marker {
+  display: none;
+}
+.pitch-transcript summary svg {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pitch-transcript[open] summary svg {
+  transform: rotate(180deg);
+}
+/* Captions in the site's text face. Colours stay the browser's, so the
+   visitor's own caption settings still apply. */
+.pitch-frame video::cue {
+  font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ---------- Motion: one authored entrance ---------- */
@@ -481,7 +693,8 @@ textarea {
   .enter,
   .enter-fade,
   .line > span,
-  .dot-field {
+  .dot-field,
+  .pitch-end {
     animation: none;
   }
   /* No spreading or sliding: the colour simply fades in. */
@@ -613,6 +826,90 @@ textarea {
 .post pre:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Calculator in an article: the raised surface, like a code block */
+.post > .calc {
+  max-width: 48rem;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--bg-raise);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.calc-fields {
+  display: grid;
+  gap: 1.25rem 2rem;
+  margin-top: 1.25rem;
+}
+@media (min-width: 640px) {
+  .post > .calc {
+    padding: 2rem;
+  }
+  .calc-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.calc-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.calc select.field {
+  cursor: pointer;
+}
+.calc-result {
+  display: grid;
+  overflow-wrap: anywhere;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+.calc-result strong {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.calc-note {
+  margin-top: 1rem;
+  color: var(--ink-dim);
+  font-size: 0.875rem;
+}
+.checklist-group {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border: 0;
+}
+.checklist-group ul {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.5rem;
+}
+.post .checklist-group li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+.post .checklist-group li::before {
+  content: none;
+}
+.checklist-group input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.8rem 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.checklist-group label {
+  flex: 1;
+  padding: 0.6rem 0;
+  line-height: 1.5;
+  cursor: pointer;
 }
 
 /* ---------- Print (the resume's "Save as PDF") ---------- */

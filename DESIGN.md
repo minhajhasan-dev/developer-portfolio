@@ -52,6 +52,16 @@ typography:
     fontSize: "0.95rem"
     fontWeight: 600
     lineHeight: 1
+  small:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  lede:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.55
 rounded:
   frame: "10px"
   menu: "16px"
@@ -154,12 +164,16 @@ Hairlines (`--line`) are the text colour at 16% (dark) or 18% (light) opacity: r
 - **Project Title** (Gloock, 2.25rem / 3rem): Project names; list items in the stack run at 1.875rem / 3rem in Gloock.
 - **Body** (Hanken Grotesk 400, 1.0625rem, 1.6): Running text, capped at 62ch (`.measure`). Secondary copy uses `.dim`.
 - **Label** (Hanken Grotesk 600, 0.95rem, line-height 1): Pill text. Nav links are 500 weight in dim ink.
+- **Small** (0.875rem): dates, tech lists, form and calculator labels (600 weight), and notes.
+- **Lede** (1.125rem, 1.25rem from md): the paragraph under a page or article title, and calculator results.
+
+Paragraphs and list items wrap with `text-wrap: pretty`; display headings use `balance`.
 
 Display is 400 only; hierarchy comes from size and the single accent word, not weight.
 
 ## Layout
 
-Content sits in a 84rem (1344px) centred container with 1.25rem side padding, 2.5rem from the md breakpoint. Pages use a 12-column grid from lg: project text and image split 7 / 5 with alternating sides; About runs 8 / 4 with the portrait on the right; Skills and the stack section use 3 / 9 and 5 / 7. Vertical rhythm is generous and uneven by intent: 7rem between project cases, 10rem before the stack section, 8rem above the footer. Sections are separated by hairline rules or a dotted rule, not boxes. The hero is centred, at least 80svh minus 5rem tall, with a portrait ghosted at one edge and a dot-field lattice behind. Default Tailwind breakpoints (sm 640, md 768, lg 1024) apply; the nav collapses to a Menu pill below md.
+Content sits in a 84rem (1344px) centred container with 1.25rem side padding, 2.5rem from the md breakpoint. Pages use a 12-column grid from lg: project text and image split 7 / 5 with alternating sides; About runs 8 / 4 with the portrait on the right; Skills and the stack section use 3 / 9 and 5 / 7. Vertical rhythm is generous and uneven by intent: 7rem between project cases, 10rem before the stack section, 8rem above the footer. Sections are separated by hairline rules or a dotted rule, not boxes. The hero is centred, at least 80svh minus 5rem tall, with a portrait ghosted at one edge and a dot-field lattice behind. Default Tailwind breakpoints (sm 640, md 768, lg 1024) apply; the nav collapses to a Menu pill below md, and its links sit 1.25rem apart until lg (2rem) so it fits a portrait tablet. The open menu closes on Escape (focus returns to Menu) or a tap outside. Standalone text links use `.tap` for a 44px-tall hit area without moving the layout.
 
 ## Elevation & Depth
 
@@ -193,7 +207,12 @@ Greyscale, slightly contrasted photo fading out at the bottom, with a pink dot m
 Underline-only fields: transparent, bottom hairline, 0.75rem vertical padding. Hover darkens the line to dim ink; focus turns it accent (the line replaces the outline). Labels are small, 600 weight, above the field. Status message sits beside the submit pill; errors use the accent colour.
 
 ### Article (`/writing/<slug>`)
-Dim byline and date line, then the title as a Page Title stepped down (2.25rem / 3rem / 4.5rem) with one accent word, a lede at 1.125–1.25rem, and the body under a hairline. Body text follows the Body style capped at 62ch; h2 is Gloock 400 at clamp(1.75rem, 3.2vw, 2.5rem); links use the text-link underline; unordered lists use the accent dot from the feature list. Code blocks sit on the raised surface (`--bg-raise`) with a 1px hairline and the 10px frame radius, no shadow, scroll sideways and are keyboard-focusable. The article ends with a hairline and two links: the related project and the next article.
+Dim byline and date line, then the title as a Page Title stepped down (2.25rem / 3rem / 3.75rem) with one accent word, a lede at 1.125–1.25rem, and the body under a hairline. Body text follows the Body style capped at 62ch; h2 is Gloock 400 at clamp(1.75rem, 3.2vw, 2.5rem); links use the text-link underline; unordered lists use the accent dot from the feature list. A calculator in an article (`.calc`, e.g. the delivery commission one) uses the same raised surface, hairline and 10px radius at up to 48rem, with underline fields in two columns from sm and its results under a hairline, updated live. Code blocks sit on the raised surface (`--bg-raise`) with a 1px hairline and the 10px frame radius, no shadow, scroll sideways and are keyboard-focusable. The article ends with a hairline and two links: the related project and the next article.
+
+### Pitch video (home `#pitch`, `/services#pitch`)
+The 30-second pitch film. On the home page it sits centred directly under the hero at up to 60rem wide, with no heading of its own (the hero introduces it), so its poster is what rises into the bottom of the first viewport; "Recent work" follows 7rem below. On Services it sits in the page grid (heading and one dim line in 3 columns, the film in 9). It reuses the project case frame: before playing, its poster (a frame of the film's opening) is a halftone mask that resolves to colour on hover, focus or mid-viewport, exactly like a project image. The frame is 16:9 from md and 9:16 below, held to 80svh tall and centred; each shape has its own poster and mask pair. A primary pill, "Play the pitch" with a play glyph, sits in the bottom-left corner; over the picture it stays solid on hover and the glyph nudges instead. Nothing downloads before the film is reached or pressed.
+
+When 60% of the frame is on screen the film starts on its own, silently (browsers allow sound only after a click), as a preview: the poster fades out, captions are drawn by the page in the text face on a dark band (`--film-ink` on `--film-ground`, the same in both themes because they sit on the film) just above a control row, and a 2px accent line along the bottom shows progress. The control row, bottom-left, is a "Play with sound" primary pill and a 44px round pause/resume button on the page ground; clicking the film itself also plays with sound. The preview pauses below 25% visible or when the tab is hidden and resumes on return, unless the visitor paused it. It never starts under `prefers-reduced-motion` or Save-Data, or where the browser refuses autoplay; those visitors get the press-to-play poster. "Play with sound" and "Watch again" all restart the film from the beginning with sound and the browser's own controls (captions there are the browser's, in the text face, colours left to the visitor's caption settings), and move focus to the player. At the end a solid raised panel replaces the film's own end card with the real actions: "Have something to **build**?" in display type, a "Chat on WhatsApp" primary pill (which takes focus if the player had it) and a "Watch again" quiet pill. If no source plays, a note on a 90% ground strip points to the transcript. Below the frame, "Read the transcript" is a text link with a chevron that opens the voiceover as body text at 62ch.
 
 ### Halftone devices
 `.dot-field` is a pure-CSS 45-degree lattice of accent dots (14px pitch) masked to an ellipse. `.dot-rule` is an 8px strip of dim dots (10px pitch) used as a section divider.
@@ -216,4 +235,4 @@ Dim byline and date line, then the title as a Page Title stepped down (2.25rem /
 - **Don't** invert a dot mask with a filter for the other theme.
 - **Don't** use a second accent colour or more than one coloured word per headline.
 - **Don't** set display type in bold or in the body face, or body copy in Gloock.
-- **Don't** add scroll-triggered entrance animation beyond the hero.
+- **Don't** add scroll-triggered entrance animation beyond the hero. (The pitch video's silent autoplay is content, not an entrance, and is the one owner-requested exception: muted, pausable, off under reduced motion.)

@@ -84,7 +84,7 @@ const ProjectCase = ({ project, flip = false, eager = false, headingLevel = 3 })
           >
             Open live site <FiArrowUpRight aria-hidden="true" />
           </a>
-          <Link to={`/projects/${slug}`} unstable_viewTransition className="textlink">
+          <Link to={`/projects/${slug}`} unstable_viewTransition className="textlink tap">
             Case study<span className="sr-only">: {project_name}</span>
           </Link>
           {github_link && (
@@ -92,7 +92,7 @@ const ProjectCase = ({ project, flip = false, eager = false, headingLevel = 3 })
               href={github_link}
               target="_blank"
               rel="noopener noreferrer"
-              className="textlink"
+              className="textlink tap"
               aria-label={`Source on GitHub: ${project_name} (opens in a new tab)`}
             >
               Source on GitHub
