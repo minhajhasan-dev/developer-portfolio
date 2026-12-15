@@ -94,6 +94,8 @@ const AREA_SERVED = [
   { "@type": "Country", name: "United Kingdom" },
   { "@type": "Place", name: "Europe" },
   { "@type": "Country", name: "United States" },
+  { "@type": "Country", name: "Canada" },
+  { "@type": "Country", name: "Australia" },
 ];
 const SERVICES = [
   ["restaurant-websites", "Restaurant and café websites", "Websites for restaurants, cafés, bakeries, takeaways and bars, with the menu, opening hours, directions and ordering."],
