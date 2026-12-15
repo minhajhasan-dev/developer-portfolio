@@ -2,12 +2,12 @@
 
 The website of **Minhajul Hasan**, a full-stack developer in Bangladesh who builds websites for restaurants, cafés and small businesses, working remotely with clients in the UK, Europe and the US.
 
-**Live site:** https://minhajhasan.vercel.app
+**Live site:** https://minhajhasan.com
 
-- [Services](https://minhajhasan.vercel.app/services): what goes into a restaurant or small business website
-- [Projects](https://minhajhasan.vercel.app/projects): two concept websites for restaurants in Cyprus, with case studies
-- [Writing](https://minhajhasan.vercel.app/writing): how the ordering, opening hours and other features are built
-- [Resume](https://minhajhasan.vercel.app/resume)
+- [Services](https://minhajhasan.com/services): what goes into a restaurant or small business website
+- [Projects](https://minhajhasan.com/projects): two concept websites for restaurants in Cyprus, with case studies
+- [Writing](https://minhajhasan.com/writing): how the ordering, opening hours and other features are built
+- [Resume](https://minhajhasan.com/resume)
 
 ## How the site is built
 
