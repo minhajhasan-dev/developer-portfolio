@@ -25,7 +25,7 @@ const facts = [
   ],
   [
     "Where I work from",
-    "Bangladesh, on GMT+6. I work remotely with clients in the UK, Europe and the US. I’m 5–6 hours ahead of the UK, so your morning is my afternoon.",
+    "Bangladesh, on GMT+6. I work remotely with clients in the UK, Europe, the US and beyond. I’m 5–6 hours ahead of the UK, so your morning is my afternoon.",
   ],
   [
     "Education",
@@ -50,8 +50,8 @@ const AboutMe = () => (
       <p className="dim measure enter mt-6 text-lg" style={{ "--d": "120ms" }}>
         I’m Minhajul Hasan, a full-stack developer in Bangladesh. I build
         websites for restaurants, cafés and small businesses, and web apps when
-        a project needs more, working remotely with clients in the UK, Europe
-        and the US.
+        a project needs more, working remotely with clients in the UK, Europe,
+        the US and beyond.
       </p>
     </header>
 

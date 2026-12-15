@@ -43,7 +43,7 @@ const Resume = () => (
       <p className="dim measure enter mt-4 text-lg" style={{ "--d": "180ms" }}>
         I build websites for restaurants, cafés and small businesses, and full-stack
         web apps when a project needs accounts, payments or a database. I work
-        remotely with clients in the UK, Europe and the US.
+        remotely with clients in the UK, Europe, the US and beyond.
       </p>
       <ul className="enter mt-5 flex flex-wrap gap-x-6 gap-y-6" style={{ "--d": "210ms" }} aria-label="Profiles">
         {profiles.map(([label, href]) => (

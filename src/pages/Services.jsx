@@ -81,8 +81,8 @@ const Services = () => (
       <p className="dim measure enter mt-6 text-lg" style={{ "--d": "120ms" }}>
         I’m Minhajul Hasan, a full-stack developer in Bangladesh. I build
         websites for restaurants, cafés, bakeries, takeaways and other small
-        local businesses, working remotely with owners in the UK, Europe and
-        the US.
+        local businesses, working remotely with owners in the UK, Europe, the
+        US and beyond.
       </p>
       <div className="enter mt-8 flex flex-wrap items-center gap-x-8 gap-y-4" style={{ "--d": "240ms" }}>
         <a href="#contact" className="pill pill-primary">

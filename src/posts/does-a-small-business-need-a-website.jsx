@@ -134,7 +134,7 @@ const DoesASmallBusinessNeedAWebsite = () => (
     </p>
     <p>
       I build websites for restaurants, cafés and other small local businesses,
-      working remotely with owners in the UK, Europe and the US. If you’re
+      working remotely with owners in the UK, Europe, the US and beyond. If you’re
       ready for one, <Link to="/services">here’s how I work</Link>.
     </p>
   </>
