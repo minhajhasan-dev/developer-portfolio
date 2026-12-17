@@ -173,7 +173,7 @@ Display is 400 only; hierarchy comes from size and the single accent word, not w
 
 ## Layout
 
-Content sits in a 84rem (1344px) centred container with 1.25rem side padding, 2.5rem from the md breakpoint. Pages use a 12-column grid from lg: project text and image split 7 / 5 with alternating sides; About runs 8 / 4 with the portrait on the right; Skills and the stack section use 3 / 9 and 5 / 7. Vertical rhythm is generous and uneven by intent: 7rem between project cases, 10rem before the stack section, 8rem above the footer. Sections are separated by hairline rules or a dotted rule, not boxes. The hero is centred, at least 80svh minus 5rem tall, with a portrait ghosted at one edge and a dot-field lattice behind. Default Tailwind breakpoints (sm 640, md 768, lg 1024) apply; the nav collapses to a Menu pill below md, and its links sit 1.25rem apart until lg (2rem) so it fits a portrait tablet. The open menu closes on Escape (focus returns to Menu) or a tap outside. Standalone text links use `.tap` for a 44px-tall hit area without moving the layout.
+Content sits in a 84rem (1344px) centred container with 1.25rem side padding, 2.5rem from the md breakpoint. Pages use a 12-column grid from lg: project text and image split 7 / 5 with alternating sides; About runs 8 / 4 with the portrait on the right; Skills and the stack section use 3 / 9 and 5 / 7. Vertical rhythm is generous and uneven by intent: 7rem between project cases, 10rem before the stack section, 8rem above the footer. Sections are separated by hairline rules or a dotted rule, not boxes. The hero is centred, at least 80svh minus 5rem tall, with a portrait ghosted at one edge and a dot-field lattice behind. Default Tailwind breakpoints (sm 640, md 768, lg 1024) apply; the nav collapses to a Menu pill below lg (six links don't fit a portrait tablet), and its links sit 2rem apart. The open menu closes on Escape (focus returns to Menu) or a tap outside. Standalone text links use `.tap` for a 44px-tall hit area without moving the layout.
 
 ## Elevation & Depth
 
@@ -195,7 +195,7 @@ Two shapes only: full pills (999px) for controls and round icon buttons, and sma
 - **Text link:** Ink text with a 2px accent underline offset 0.3em; hover turns the text accent.
 
 ### Navigation
-Wordmark in Gloock on the left, five nav links (Projects, Services, Writing, About, Skills) centred-right, theme toggle and a Contact pill on the right. Current page is marked by a 2px accent underline and full-ink text; others sit in dim ink. A skip link appears on focus.
+Wordmark in Gloock on the left, six nav links (Projects, Services, Pricing, Writing, About, Skills) centred-right, theme toggle and a Contact pill on the right. Current page is marked by a 2px accent underline and full-ink text; others sit in dim ink. A skip link appears on focus.
 
 ### Project case (signature)
 An article of a 7-column frame and a 5-column text block. The frame shows a halftone mask first and the colour image sits at 0 opacity, scaled 1.03. On hover, focus-within, or when the case reaches the viewport middle (`data-inview`), the image fades to 1 and settles to scale 1 while the dots fade to 0. Text block: tech list in dim small text joined by middle dots, Project Title, dim description, primary pill plus a text link to source. Dot masks are only loaded once the case is near the viewport.

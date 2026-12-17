@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FaFacebook, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { FaSquareXTwitter } from "react-icons/fa6";
 import { IoLogoGithub } from "react-icons/io";
+import { NavLink } from "react-router-dom";
 import { WHATSAPP_NUMBER, WHATSAPP_URL } from "../site";
 
 const FORM_ID = "349424b3fe6dc850d83efe4d81c901a4";
@@ -166,6 +167,9 @@ const Footer = () => {
         <p className="dim" suppressHydrationWarning>
           © {new Date().getFullYear()} Minhajul Hasan
         </p>
+        <NavLink to="/pricing" unstable_viewTransition className="navlink -my-3 py-3 after:!bottom-2">
+          Pricing
+        </NavLink>
         <p className="dim">Full-stack developer</p>
       </div>
     </footer>

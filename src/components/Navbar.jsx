@@ -5,6 +5,7 @@ import ThemeToggle from "./ThemeToggle";
 const links = [
   { to: "/projects", label: "Projects" },
   { to: "/services", label: "Services" },
+  { to: "/pricing", label: "Pricing" },
   { to: "/writing", label: "Writing" },
   { to: "/about-me", label: "About" },
   { to: "/skills", label: "Skills" },
@@ -46,7 +47,7 @@ const Navbar = () => {
         Minhajul Hasan
       </NavLink>
 
-      <nav aria-label="Main" className="hidden items-center gap-5 md:flex lg:gap-8">
+      <nav aria-label="Main" className="hidden items-center gap-5 lg:flex lg:gap-8">
         {links.map((l) => (
           <NavLink key={l.to} to={l.to} unstable_viewTransition className="navlink">
             {l.label}
@@ -62,7 +63,7 @@ const Navbar = () => {
         <button
           ref={toggleRef}
           type="button"
-          className="pill pill-quiet md:hidden"
+          className="pill pill-quiet lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -76,7 +77,7 @@ const Navbar = () => {
           ref={menuRef}
           id="mobile-menu"
           aria-label="Mobile"
-          className="absolute left-5 right-5 top-full flex flex-col gap-1 rounded-2xl border border-line bg-bg p-4 md:hidden"
+          className="absolute left-5 right-5 top-full flex flex-col gap-1 rounded-2xl border border-line bg-bg p-4 lg:hidden"
         >
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} unstable_viewTransition className="navlink py-3 text-lg">

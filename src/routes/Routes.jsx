@@ -4,6 +4,7 @@ import ErrorPage from "../pages/ErrorPage";
 import Home from "../pages/Home";
 import ProjectDetail from "../pages/ProjectDetail";
 import Post from "../pages/Post";
+import Pricing from "../pages/Pricing";
 import Projects from "../pages/Projects";
 import Resume from "../pages/Resume";
 import Services from "../pages/Services";
@@ -22,6 +23,7 @@ export const routes = [
       { path: "about-me", element: <AboutMe /> },
       { path: "skills", element: <Skills /> },
       { path: "services", element: <Services /> },
+      { path: "pricing", element: <Pricing /> },
       { path: "resume", element: <Resume /> },
       { path: "writing", element: <Writing /> },
       { path: "writing/:slug", element: <Post /> },

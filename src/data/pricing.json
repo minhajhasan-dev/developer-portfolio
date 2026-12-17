@@ -1,0 +1,121 @@
+{
+  "currencies": {
+    "USD": "$",
+    "GBP": "£",
+    "EUR": "€",
+    "AUD": "A$"
+  },
+  "plans": [
+    {
+      "id": "launch",
+      "name": "Launch",
+      "summary": "For businesses with no website yet.",
+      "price": { "USD": 1490, "GBP": 1190, "EUR": 1390, "AUD": 2290 },
+      "monthly": {
+        "setup": { "USD": 149, "GBP": 119, "EUR": 139, "AUD": 229 },
+        "perMonth": { "USD": 99, "GBP": 79, "EUR": 95, "AUD": 149 }
+      },
+      "features": [
+        "Up to 5 pages",
+        "Custom, mobile-first design",
+        "Contact and WhatsApp buttons",
+        "Google Maps, reviews and opening hours",
+        "Basic local SEO setup",
+        "Live in 7–10 days"
+      ]
+    },
+    {
+      "id": "growth",
+      "name": "Growth",
+      "badge": "Most popular",
+      "summary": "For businesses that want bookings, orders and enquiries.",
+      "price": { "USD": 2990, "GBP": 2390, "EUR": 2790, "AUD": 4590 },
+      "monthly": {
+        "setup": { "USD": 249, "GBP": 199, "EUR": 229, "AUD": 379 },
+        "perMonth": { "USD": 149, "GBP": 119, "EUR": 139, "AUD": 229 }
+      },
+      "intro": "Everything in Launch, plus:",
+      "features": [
+        "Up to 10 pages",
+        "A booking system or WhatsApp ordering",
+        "Menu or services pages built to sell",
+        "Copy polish on every page",
+        "Local and AI-search SEO structure, so Google and ChatGPT can recommend your business",
+        "Analytics setup",
+        "A QR code for menus, flyers and tables",
+        "Live in 10–14 days"
+      ]
+    },
+    {
+      "id": "web-app",
+      "name": "Web app / E-commerce",
+      "summary": "For custom projects, scoped before we start.",
+      "from": true,
+      "price": { "USD": 4990, "GBP": 3990, "EUR": 4690, "AUD": 7690 },
+      "monthly": null,
+      "features": [
+        "User accounts and login",
+        "Payments",
+        "A dashboard or admin panel",
+        "A booking, ordering or e-commerce system",
+        "Database and API integrations",
+        "A fixed-price MVP scope, agreed before starting"
+      ]
+    }
+  ],
+  "addOns": [
+    { "name": "Online ordering", "price": { "USD": 790, "GBP": 630, "EUR": 730, "AUD": 1210 } },
+    { "name": "Booking system", "price": { "USD": 490, "GBP": 390, "EUR": 450, "AUD": 750 } },
+    { "name": "Extra language", "price": { "USD": 490, "GBP": 390, "EUR": 450, "AUD": 750 } },
+    { "name": "E-commerce store", "price": { "USD": 990, "GBP": 790, "EUR": 910, "AUD": 1520 } },
+    { "name": "Full copywriting", "price": { "USD": 390, "GBP": 310, "EUR": 360, "AUD": 600 } }
+  ],
+  "carePlans": [
+    {
+      "name": "Essential",
+      "price": { "USD": 79, "GBP": 65, "EUR": 75, "AUD": 120 },
+      "features": [
+        "Hosting",
+        "Security updates",
+        "Backups",
+        "Small text and photo edits",
+        "Priority support"
+      ]
+    },
+    {
+      "name": "Growth Care",
+      "price": { "USD": 149, "GBP": 119, "EUR": 139, "AUD": 229 },
+      "intro": "Everything in Essential, plus:",
+      "features": [
+        "One improvement or new section every month",
+        "A monthly performance report"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How does the free mockup work?",
+      "a": "You tell me about your business and send what you already have, such as your Google Maps listing, social pages, menu or photos. I design your homepage and show it to you before you pay anything. If you like it, we agree a fixed price in writing and start. If you don’t, you owe nothing."
+    },
+    {
+      "q": "What do you need from me to start?",
+      "a": "For the mockup: your business name, what you do, and a link to your Google Maps listing, social page or current website. To build the full site I’ll also need your real content, such as services or menu, prices, opening hours, photos and logo if you have one."
+    },
+    {
+      "q": "How long until my site is live?",
+      "a": "Launch takes 7–10 days and Growth takes 10–14 days. Web apps and e-commerce depend on the scope, so we agree the launch date before starting. Quick replies and having your content ready help keep to the dates."
+    },
+    {
+      "q": "Do I own my website?",
+      "a": "Yes, you own your domain, content and code. On a monthly plan, the site is fully yours after month 12, and you can stay on a care plan or take it anywhere."
+    },
+    {
+      "q": "What if I need changes after launch?",
+      "a": "Fixes are free for 30 days after launch, and you get a short training video so you can update the site yourself. For ongoing help there are optional care plans. Monthly payment plans include updates and support for their 12 months."
+    },
+    {
+      "q": "Can you redesign my existing site instead?",
+      "a": "Yes. Send me the link and tell me what isn’t working for you. I can design a new homepage for it as your free mockup, so you can compare the two before deciding."
+    }
+  ]
+}
