@@ -715,6 +715,14 @@ textarea {
   }
 }
 
+/* The pricing page's phone-only bottom bar: keep focused and linked content
+   from scrolling underneath it. */
+@media (max-width: 767px) {
+  html:has(.buybar) {
+    scroll-padding-bottom: 5.5rem;
+  }
+}
+
 /* ---------- Forms ---------- */
 .field {
   width: 100%;

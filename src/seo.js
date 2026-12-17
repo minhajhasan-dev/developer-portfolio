@@ -1,6 +1,7 @@
 import faqs from "./data/faqs.json";
 import pitch from "./data/pitch.json";
 import posts from "./data/posts.json";
+import pricing from "./data/pricing.json";
 import projects from "./data/projects.json";
 import skills from "./data/skills.json";
 import { SITE_URL } from "./site";
@@ -202,6 +203,26 @@ const pages = {
       video: { "@id": PITCH_VIDEO["@id"] },
     },
     nodes: [...SERVICES, SERVICES_FAQ, PITCH_VIDEO],
+  },
+  "/pricing": {
+    title: "Website & Web App Pricing | Minhajul Hasan",
+    description:
+      "Fixed prices for websites and web apps, agreed in writing, with a free homepage mockup before you pay anything. See packages, add-ons and care plans.",
+    updated: "2026-12-17",
+    pageType: "WebPage",
+    crumbs: [["Pricing", "/pricing"]],
+    page: { about: { "@id": PERSON_ID } },
+    nodes: [
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/pricing#faq`,
+        mainEntity: pricing.faqs.map(({ q, a }) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+    ],
   },
   "/resume": {
     title: "Resume | Minhajul Hasan, Full-stack Developer",
