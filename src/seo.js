@@ -208,8 +208,8 @@ const pages = {
   "/pricing": {
     title: "Website & Web App Pricing | Minhajul Hasan",
     description:
-      "Fixed prices for websites and web apps, agreed in writing, with a free homepage mockup before you pay anything. See packages, add-ons and care plans.",
-    updated: "2026-12-17",
+      `Websites from $${pricing.starter.price} in US dollars, with a free homepage mockup and nothing to pay until you approve the design. Packages, add-ons, care plans and how to pay.`,
+    updated: "2026-12-22",
     pageType: "WebPage",
     crumbs: [["Pricing", "/pricing"]],
     page: { about: { "@id": PERSON_ID } },

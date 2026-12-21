@@ -1,20 +1,27 @@
 {
-  "currencies": {
-    "USD": "$",
-    "GBP": "£",
-    "EUR": "€",
-    "AUD": "A$"
+  "founding": {
+    "places": 10,
+    "left": 10
+  },
+  "starter": {
+    "id": "starter",
+    "name": "Starter",
+    "summary": "One clean page, for a business that just needs to be found and contacted.",
+    "price": 290,
+    "features": [
+      "One-page site, custom and mobile-first",
+      "Contact and WhatsApp buttons",
+      "Google Maps, reviews and opening hours",
+      "Live in 3–5 days",
+      "Upgrade to Launch later: what you paid counts toward it"
+    ]
   },
   "plans": [
     {
       "id": "launch",
       "name": "Launch",
       "summary": "For businesses with no website yet.",
-      "price": { "USD": 1490, "GBP": 1190, "EUR": 1390, "AUD": 2290 },
-      "monthly": {
-        "setup": { "USD": 149, "GBP": 119, "EUR": 139, "AUD": 229 },
-        "perMonth": { "USD": 99, "GBP": 79, "EUR": 95, "AUD": 149 }
-      },
+      "price": 590,
       "features": [
         "Up to 5 pages",
         "Custom, mobile-first design",
@@ -29,11 +36,7 @@
       "name": "Growth",
       "badge": "Most popular",
       "summary": "For businesses that want bookings, orders and enquiries.",
-      "price": { "USD": 2990, "GBP": 2390, "EUR": 2790, "AUD": 4590 },
-      "monthly": {
-        "setup": { "USD": 249, "GBP": 199, "EUR": 229, "AUD": 379 },
-        "perMonth": { "USD": 149, "GBP": 119, "EUR": 139, "AUD": 229 }
-      },
+      "price": 1190,
       "intro": "Everything in Launch, plus:",
       "features": [
         "Up to 10 pages",
@@ -51,8 +54,7 @@
       "name": "Web app / E-commerce",
       "summary": "For custom projects, scoped before we start.",
       "from": true,
-      "price": { "USD": 4990, "GBP": 3990, "EUR": 4690, "AUD": 7690 },
-      "monthly": null,
+      "price": 2490,
       "features": [
         "User accounts and login",
         "Payments",
@@ -64,16 +66,17 @@
     }
   ],
   "addOns": [
-    { "name": "Online ordering", "price": { "USD": 790, "GBP": 630, "EUR": 730, "AUD": 1210 } },
-    { "name": "Booking system", "price": { "USD": 490, "GBP": 390, "EUR": 450, "AUD": 750 } },
-    { "name": "Extra language", "price": { "USD": 490, "GBP": 390, "EUR": 450, "AUD": 750 } },
-    { "name": "E-commerce store", "price": { "USD": 990, "GBP": 790, "EUR": 910, "AUD": 1520 } },
-    { "name": "Full copywriting", "price": { "USD": 390, "GBP": 310, "EUR": 360, "AUD": 600 } }
+    { "name": "Online ordering", "price": 390 },
+    { "name": "Booking system", "price": 250 },
+    { "name": "Extra language", "price": 190 },
+    { "name": "E-commerce store", "price": 490 },
+    { "name": "Full copywriting", "price": 190 }
   ],
   "carePlans": [
     {
       "name": "Essential",
-      "price": { "USD": 79, "GBP": 65, "EUR": 75, "AUD": 120 },
+      "perMonth": 29,
+      "perYear": 290,
       "features": [
         "Hosting",
         "Security updates",
@@ -84,7 +87,8 @@
     },
     {
       "name": "Growth Care",
-      "price": { "USD": 149, "GBP": 119, "EUR": 139, "AUD": 229 },
+      "perMonth": 79,
+      "perYear": 790,
       "intro": "Everything in Essential, plus:",
       "features": [
         "One improvement or new section every month",
@@ -92,10 +96,36 @@
       ]
     }
   ],
+  "paymentMethods": [
+    {
+      "name": "nsave",
+      "url": "https://www.nsave.com",
+      "how": "Bank transfer in US dollars",
+      "text": "Pay from your own bank to my nsave US dollar account, by US bank transfer (ACH) or international wire (SWIFT). Best for businesses paying from a company account."
+    },
+    {
+      "name": "Remitly",
+      "url": "https://www.remitly.com",
+      "how": "Money transfer app",
+      "text": "Send the amount to my account in Bangladesh with the Remitly app or website. Remitly shows its fee and exchange rate before you confirm."
+    }
+  ],
   "faqs": [
+    {
+      "q": "Is this out of my budget?",
+      "a": "Probably not. Founding client prices start at $290 for a one-page site, and you pay nothing until you approve the design. You can also start small and upgrade later, because what you paid counts toward the bigger package, or begin with Launch and add booking or ordering when you’re ready. Tell me what you’re comfortable spending and I’ll tell you honestly what that gets you."
+    },
+    {
+      "q": "Why are your prices this low?",
+      "a": "I’m a new business, so my first 10 clients get founding client prices. The work is the same: a custom, mobile-first site, designed and built by me. In return I ask for a short testimonial, a Google review, permission to show your site in my portfolio, and a small “Website by Minhaj” link in your footer. Prices go up after the first 10 clients."
+    },
     {
       "q": "How does the free mockup work?",
       "a": "You tell me about your business and send what you already have, such as your Google Maps listing, social pages, menu or photos. I design your homepage and show it to you before you pay anything. If you like it, we agree a fixed price in writing and start. If you don’t, you owe nothing."
+    },
+    {
+      "q": "How do I pay?",
+      "a": "All prices are in US dollars. You can pay by bank transfer to my nsave US dollar account, or send the money with Remitly. I send the payment details with each invoice. Nothing is due until you approve the design: 50% then, and 50% when your site is ready to go live."
     },
     {
       "q": "What do you need from me to start?",
@@ -103,15 +133,19 @@
     },
     {
       "q": "How long until my site is live?",
-      "a": "Launch takes 7–10 days and Growth takes 10–14 days. Web apps and e-commerce depend on the scope, so we agree the launch date before starting. Quick replies and having your content ready help keep to the dates."
+      "a": "Starter takes 3–5 days, Launch 7–10 days and Growth 10–14 days. Web apps and e-commerce depend on the scope, so we agree the launch date before starting. Quick replies and having your content ready help keep to the dates."
+    },
+    {
+      "q": "Will the website pay for itself?",
+      "a": "For most small businesses it takes only a few extra customers. If your average customer is worth $30 and the site brings you 10 more a month, that’s $300 a month, so a $590 Launch site pays for itself in about two months. I’ll help you work out your own numbers when we talk, with no obligation."
     },
     {
       "q": "Do I own my website?",
-      "a": "Yes, you own your domain, content and code. On a monthly plan, the site is fully yours after month 12, and you can stay on a care plan or take it anywhere."
+      "a": "Yes. Once the final payment is made, your domain, content and code are yours. You can stay on a care plan or take the site anywhere."
     },
     {
       "q": "What if I need changes after launch?",
-      "a": "Fixes are free for 30 days after launch, and you get a short training video so you can update the site yourself. For ongoing help there are optional care plans. Monthly payment plans include updates and support for their 12 months."
+      "a": "Fixes are free for 30 days after launch, and you get a short training video so you can update the site yourself. For ongoing help there are optional care plans, paid monthly or yearly."
     },
     {
       "q": "Can you redesign my existing site instead?",
