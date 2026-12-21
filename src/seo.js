@@ -78,6 +78,7 @@ const PERSON = {
     "https://www.linkedin.com/in/minhajul-hasan",
     "https://twitter.com/minhajhasan_dev",
     "https://www.facebook.com/minhajhasan117",
+    "https://www.instagram.com/minhaj_website_developer",
   ],
 };
 

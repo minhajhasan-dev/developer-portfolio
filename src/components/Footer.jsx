@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaFacebook, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { FaSquareXTwitter } from "react-icons/fa6";
 import { IoLogoGithub } from "react-icons/io";
 import { NavLink } from "react-router-dom";
@@ -12,6 +12,7 @@ const socials = [
   { href: "https://www.linkedin.com/in/minhajul-hasan", label: "LinkedIn", Icon: FaLinkedin },
   { href: "https://twitter.com/minhajhasan_dev", label: "X (Twitter)", Icon: FaSquareXTwitter },
   { href: "https://www.facebook.com/minhajhasan117", label: "Facebook", Icon: FaFacebook },
+  { href: "https://www.instagram.com/minhaj_website_developer", label: "Instagram", Icon: FaInstagram },
 ];
 
 const Footer = () => {
@@ -80,7 +81,7 @@ const Footer = () => {
           >
             <FaWhatsapp size={18} aria-hidden="true" /> Chat on WhatsApp
           </a>
-          <ul className="mt-6 flex gap-3" aria-label="Profiles">
+          <ul className="mt-6 flex flex-wrap gap-3" aria-label="Profiles">
             {socials.map(({ href, label, Icon }) => (
               <li key={label}>
                 <a
