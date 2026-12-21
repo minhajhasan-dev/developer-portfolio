@@ -5,22 +5,28 @@ import pricing from "../data/pricing.json";
 import { WHATSAPP_URL } from "../site";
 
 // Every price, plan and FAQ answer on this page is in src/data/pricing.json.
-const { currencies, plans, addOns, carePlans, faqs } = pricing;
-const STORAGE_KEY = "pricing-currency";
+// Prices are in US dollars only.
+const { founding, starter, plans, addOns, carePlans, paymentMethods, faqs } = pricing;
+
+const money = (n) => `$${n.toLocaleString("en-US")}`;
+
+// How many $30 customers cover a Launch site, for the "pays for itself" line.
+const launch = plans.find((p) => p.id === "launch");
+const customersToPayBack = Math.ceil(launch.price / 30);
 
 const included = [
   ["Free homepage mockup", "You see it before you pay anything."],
   ["Fixed price", "Agreed in writing before we start."],
-  ["You own it", "Your domain, content and code."],
+  ["You own it", "Your domain, content and code, once paid in full."],
   ["30 days of free fixes", "Counted from the day you launch."],
   ["A short training video", "So you can update your own site."],
   ["You talk to the developer", "That’s me. No account managers."],
 ];
 
 const paymentSteps = [
-  ["30%", "To start."],
-  ["40%", "When you approve the design."],
-  ["30%", "Only when your site is live."],
+  ["$0", "To start. Your homepage mockup is free."],
+  ["50%", "When you approve the design."],
+  ["50%", "When your site is ready to go live."],
 ];
 
 const sectionClass = "grid gap-6 border-t border-line pt-8 lg:grid-cols-12";
@@ -48,89 +54,8 @@ Cta.propTypes = {
 
 const mockupMessage = "Hi Minhajul, I’d like my free homepage mockup.";
 
-const Choice = ({ label, options, value, onChange }) => (
-  <div role="group" aria-label={label} className="inline-flex rounded-full border border-line p-1">
-    {options.map(([id, text]) => (
-      <button
-        key={id}
-        type="button"
-        aria-pressed={value === id}
-        onClick={() => onChange(id)}
-        className="min-h-11 min-w-14 rounded-full px-4 text-[0.95rem] font-semibold text-dim transition-colors hover:text-ink aria-pressed:bg-accent aria-pressed:text-[color:var(--accent-ink)]"
-      >
-        {text}
-      </button>
-    ))}
-  </div>
-);
-
-Choice.propTypes = {
-  label: PropTypes.string.isRequired,
-  options: PropTypes.arrayOf(PropTypes.arrayOf(PropTypes.string)).isRequired,
-  value: PropTypes.string.isRequired,
-  onChange: PropTypes.func.isRequired,
-};
-
-// Both billing modes are a big figure over one short line, at a fixed height,
-// so switching never moves the page.
-const PlanPrice = ({ plan, monthly, money }) => {
-  let figure;
-  let note;
-  if (!monthly) {
-    figure = (
-      <>
-        {plan.from && <span className="dim mr-2 font-sans text-base tracking-normal">From</span>}
-        {money(plan.price)}
-      </>
-    );
-    note = plan.from ? "One fixed price, scoped with you" : "One-time price";
-  } else if (plan.monthly) {
-    figure = (
-      <>
-        {money(plan.monthly.perMonth)}
-        <span className="dim font-sans text-base tracking-normal">/mo</span>
-      </>
-    );
-    note = `+ ${money(plan.monthly.setup)} setup, for 12 months`;
-  } else {
-    figure = "Custom";
-    note = "Scoped after a free call";
-  }
-  return (
-    <div className="mt-6 h-[5.25rem]" aria-live="polite" aria-atomic="true">
-      <p className="display flex h-14 items-end whitespace-nowrap text-5xl tabular-nums">
-        <span>{figure}</span>
-      </p>
-      <p className="dim mt-1 text-sm">{note}</p>
-    </div>
-  );
-};
-
-const price = PropTypes.objectOf(PropTypes.number);
-PlanPrice.propTypes = {
-  plan: PropTypes.shape({
-    from: PropTypes.bool,
-    price: price.isRequired,
-    monthly: PropTypes.shape({ setup: price, perMonth: price }),
-  }).isRequired,
-  monthly: PropTypes.bool.isRequired,
-  money: PropTypes.func.isRequired,
-};
-
 const Pricing = () => {
-  // The pre-rendered page is in USD; a saved choice is applied once loaded.
-  const [currency, setCurrency] = useState("USD");
-  const [billing, setBilling] = useState("full");
   const [footerVisible, setFooterVisible] = useState(false);
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (Object.hasOwn(currencies, saved)) setCurrency(saved);
-    } catch {
-      /* storage unavailable: start in USD */
-    }
-  }, []);
 
   // The phone's bottom bar steps aside when the footer arrives.
   useEffect(() => {
@@ -141,21 +66,10 @@ const Pricing = () => {
     return () => io.disconnect();
   }, []);
 
-  const chooseCurrency = (next) => {
-    setCurrency(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      /* the choice just lasts for this visit */
-    }
-  };
-
-  const money = (price) => `${currencies[currency]}${price[currency].toLocaleString("en-US")}`;
-
   return (
     <div className="mx-auto max-w-[84rem] px-5 pt-10 md:px-10 md:pt-16">
       <header className="max-w-5xl">
-        <p className="dim enter mb-4 font-semibold">Fixed prices. No hourly surprises.</p>
+        <p className="dim enter mb-4 font-semibold">Founding client prices. No hourly surprises.</p>
         <h1 className="display text-5xl md:text-7xl">
           <span className="line">
             <span>
@@ -164,14 +78,14 @@ const Pricing = () => {
           </span>
         </h1>
         <p className="dim measure enter mt-6 text-lg" style={{ "--d": "120ms" }}>
-          See exactly what you pay before we start. I’ll even design your
-          homepage free first, so you can judge the work before spending
-          anything.
+          Websites from {money(starter.price)}. See exactly what you pay before
+          we start. I’ll even design your homepage free first, so you can judge
+          the work before spending anything.
         </p>
         <div className="enter mt-8" style={{ "--d": "240ms" }}>
           <Cta message={mockupMessage}>Get my free homepage mockup</Cta>
           <p className="dim mt-4 text-sm">
-            30% to start · 40% on design approval · 30% only when live
+            Nothing to pay until you approve the design · 50% then · 50% at launch
           </p>
         </div>
       </header>
@@ -180,22 +94,20 @@ const Pricing = () => {
         <h2 id="plans-title" className="sr-only">
           Packages
         </h2>
-        <div className="flex flex-wrap items-center gap-3">
-          <Choice
-            label="Currency"
-            options={Object.keys(currencies).map((c) => [c, c])}
-            value={currency}
-            onChange={chooseCurrency}
-          />
-          <Choice
-            label="Payment"
-            options={[
-              ["full", "Pay in full"],
-              ["monthly", "Pay monthly"],
-            ]}
-            value={billing}
-            onChange={setBilling}
-          />
+
+        <div className="grid gap-4 rounded-[10px] border border-line bg-raise p-6 md:p-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-4">
+            <h3 className="display text-3xl">Founding client prices</h3>
+            <p className="accent mt-1 font-semibold">
+              {founding.left} of {founding.places} places left
+            </p>
+          </div>
+          <p className="measure lg:col-span-8">
+            I’m a new business, so my first {founding.places} clients get these
+            prices. In return I ask for a short testimonial, a Google review,
+            permission to show your site in my portfolio, and a small “Website by
+            Minhaj” link in your footer. Prices go up after that.
+          </p>
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
@@ -218,7 +130,17 @@ const Pricing = () => {
                 )}
               </div>
               <p className="dim mt-3 lg:min-h-[3.4rem]">{plan.summary}</p>
-              <PlanPrice plan={plan} monthly={billing === "monthly"} money={money} />
+              <div className="mt-6">
+                <p className="display flex h-14 items-end whitespace-nowrap text-5xl tabular-nums">
+                  <span>
+                    {plan.from && <span className="dim mr-2 font-sans text-base tracking-normal">From</span>}
+                    {money(plan.price)}
+                  </span>
+                </p>
+                <p className="dim mt-1 text-sm">
+                  {plan.from ? "One fixed price, scoped with you" : "One-time price"}
+                </p>
+              </div>
               <div className="mt-4 grow border-t border-line pt-6">
                 {plan.intro && <p className="mb-3 font-semibold">{plan.intro}</p>}
                 <ul className="feature-list grid gap-2">
@@ -230,20 +152,47 @@ const Pricing = () => {
               <Cta
                 className={`mt-8 w-full !px-3 ${plan.badge ? "pill-primary" : "pill-quiet"}`}
                 message={
-                  plan.monthly
-                    ? `Hi Minhajul, I’d like my free homepage mockup. I’m looking at the ${plan.name} package.`
-                    : "Hi Minhajul, I’d like to book a free scoping call for a web app or online store."
+                  plan.from
+                    ? "Hi Minhajul, I’d like to book a free scoping call for a web app or online store."
+                    : `Hi Minhajul, I’d like my free homepage mockup. I’m looking at the ${plan.name} package.`
                 }
               >
-                {plan.monthly ? "Get my free homepage mockup" : "Book a free scoping call"}
+                {plan.from ? "Book a free scoping call" : "Get my free homepage mockup"}
               </Cta>
             </article>
           ))}
         </div>
-        <p className="dim measure mt-6">
-          Monthly plans run 12 months and include hosting, updates and support.
-          After month 12 the site is fully yours and you can continue on a care
-          plan or take it anywhere.
+
+        <article
+          aria-labelledby="plan-starter"
+          className="mt-6 grid gap-6 rounded-[10px] border border-line p-6 md:p-8 lg:grid-cols-12 lg:items-center"
+        >
+          <div className="lg:col-span-4">
+            <h3 id="plan-starter" className="display text-3xl">
+              {starter.name}
+            </h3>
+            <p className="dim mt-3">{starter.summary}</p>
+            <p className="display mt-5 text-5xl tabular-nums">{money(starter.price)}</p>
+            <p className="dim mt-1 text-sm">One-time price</p>
+          </div>
+          <ul className="feature-list grid gap-2 lg:col-span-5">
+            {starter.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+          <div className="lg:col-span-3">
+            <Cta
+              className="pill-quiet w-full !px-3"
+              message="Hi Minhajul, I’d like my free homepage mockup. I’m looking at the Starter package."
+            >
+              Get my free mockup
+            </Cta>
+          </div>
+        </article>
+
+        <p className="measure mt-8 text-lg">
+          <strong>Does it pay for itself?</strong> If your average customer is
+          worth $30, {customersToPayBack} extra customers pay for a Launch site.
         </p>
       </section>
 
@@ -276,16 +225,48 @@ const Pricing = () => {
               ))}
             </ol>
             <p className="dim mt-6 text-sm">
-              These three steps are for paying in full. Monthly plans have a
-              setup fee and 12 monthly payments instead.
+              Your site goes onto your domain when the final payment arrives.
             </p>
             <div className="measure mt-8 rounded-[10px] border border-line bg-raise p-6">
               <h3 className="display text-2xl">The guarantee</h3>
               <p className="mt-2">
-                If you don’t love the first design, you don’t pay the rest. If I
-                miss the agreed launch date, your first month of care is free.
+                If you don’t love the design, you pay nothing. If I miss the
+                agreed launch date, your first month of care is free.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section className={sectionClass} aria-labelledby="pay-title">
+          <div className="lg:col-span-3">
+            <h2 id="pay-title" className="display text-3xl md:text-4xl">
+              How to pay
+            </h2>
+            <p className="dim mt-3">All prices are in US dollars.</p>
+          </div>
+          <div className="lg:col-span-9">
+            <ul className="grid gap-6 sm:grid-cols-2">
+              {paymentMethods.map(({ name, url, how, text }) => (
+                <li key={name} className="flex flex-col rounded-[10px] border border-line p-6">
+                  <p className="dim text-sm font-semibold">{how}</p>
+                  <h3 className="display mt-1 text-3xl">{name}</h3>
+                  <p className="mt-3 grow">{text}</p>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="textlink tap mt-2 self-start"
+                  >
+                    About {name}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="dim measure mt-6">
+              I send the account details with each invoice, so you never copy
+              them from a website. Prefer another way to pay? Ask me.
+            </p>
           </div>
         </section>
 
@@ -316,8 +297,11 @@ const Pricing = () => {
                 <div key={plan.name}>
                   <h3 className="display text-2xl">{plan.name}</h3>
                   <p className="mt-2 whitespace-nowrap">
-                    <span className="display text-4xl tabular-nums">{money(plan.price)}</span>
+                    <span className="display text-4xl tabular-nums">{money(plan.perMonth)}</span>
                     <span className="dim">/mo</span>
+                  </p>
+                  <p className="dim mt-1 text-sm">
+                    or {money(plan.perYear)} a year, two months free
                   </p>
                   {plan.intro && <p className="mt-4 font-semibold">{plan.intro}</p>}
                   <ul className="feature-list mt-4 grid gap-2">
@@ -329,7 +313,8 @@ const Pricing = () => {
               ))}
             </div>
             <p className="dim mt-8">
-              Optional. Cancel anytime after launch — your site stays yours.
+              Optional, paid monthly or yearly by invoice. Cancel anytime after
+              launch — your site stays yours.
             </p>
           </div>
         </section>
@@ -362,9 +347,21 @@ const Pricing = () => {
             Tell me about your business and I’ll reply with the right option and
             a free homepage mockup — no pressure, no obligation.
           </p>
-          <Cta className="pill-primary mt-8" message="Hi Minhajul, I’m not sure which package fits my business. Here’s what I do:">
-            Get my free homepage mockup
-          </Cta>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Cta className="pill-primary" message="Hi Minhajul, I’m not sure which package fits my business. Here’s what I do:">
+              Get my free homepage mockup
+            </Cta>
+            <Cta
+              className="pill-quiet"
+              message="Hi Minhajul, I’d like a website, but I have a budget in mind. I’m comfortable spending around:"
+            >
+              Tell me your budget
+            </Cta>
+          </div>
+          <p className="dim measure mt-4 text-sm">
+            Budget is tight? Say what you’re comfortable with and I’ll tell you
+            honestly what it gets you.
+          </p>
         </section>
       </div>
 
