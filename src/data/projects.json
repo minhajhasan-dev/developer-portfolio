@@ -1,5 +1,74 @@
 [
   {
+    "slug": "table-booking",
+    "updated": "2026-12-27",
+    "built": "2026-12",
+    "project_name": "Table Booking",
+    "seo_title": "Restaurant Table Booking App with a Live Floor Plan | Minhajul Hasan",
+    "image": "/work/table-booking.webp",
+    "image_alt": "Home page of the table booking web app: the headline “Your tables, filling up live” beside a 3D model of a ship-themed restaurant whose tables are filling up with bookings",
+    "live_link": "https://table-booking-ff6ba.web.app/",
+    "github_link": "https://github.com/minhajhasan-dev/table-booking",
+    "type": "Concept web app",
+    "description": "A table booking web app for restaurants and cafés. Guests pick a table on their phone and it appears on the owner’s floor plan at once, without a refresh. Owners draw their own room and dress the booking page in one of eight styles.",
+    "sections": [
+      {
+        "title": "Why I built it",
+        "body": [
+          "Many small restaurants still take bookings by phone and write them in a paper diary. Calls arrive during service, the diary sits in one place, and nothing stops two people being promised the same table.",
+          "I built this to show a full-stack app with live data, not only a restaurant website. It’s a concept: the restaurants and guests in the demo are made up, and no working restaurant uses it yet."
+        ]
+      },
+      {
+        "title": "How it works",
+        "body": [
+          "Guests open a restaurant’s booking link or scan its QR code, choose a time, a party size and a table on the plan, and book. Their booking updates live, and they can change or cancel it without a phone call.",
+          "Owners set up the restaurant once: opening hours, closed dates, how long a table is held, party sizes and how far ahead guests can book. A room designer lets them draw their real room, with its shape, up to 20 tables, named areas such as a terrace, and fixtures.",
+          "During service the dashboard shows today’s floor plan. The owner seats a party, moves a booking, marks a no-show or takes a phone booking with a tap, and each guest’s visits and no-shows are kept in one place.",
+          "The guest pages come in eight looks, from a ship’s deck plan to a Paris brasserie or an American diner, and owners can change the colours and heading typeface. Text on their colours is set to black or white by contrast, so it stays readable. Both sides are told about new, changed and cancelled bookings while the site is open."
+        ]
+      },
+      {
+        "title": "No double bookings",
+        "body": [
+          "There’s no server of my own: the browser talks to the database, Firestore, directly. So the database rules are the referee, and they check roles, opening hours, closed dates, table sizes and party sizes, whatever the website sends.",
+          "A booking also saves one small record for each half-hour it holds, named after the table and the time. They’re saved together or not at all, and the rules let a record be created but never overwritten. If two guests press the button at the same moment, one gets the table and the other is offered what’s left, even if someone bypasses the website. Automated tests race two guests for the last table, and 14 guests booking at once, against a local copy of Firebase.",
+          "The rules check opening hours on the restaurant’s own clock. Database rules can’t work out timezones, so each restaurant stores its next few clock changes and the rules read local time from those. Times are stored in UTC. Guests also get one booking a day at each restaurant, so one account can’t take the whole room."
+        ]
+      },
+      {
+        "title": "The landing page",
+        "body": [
+          "The only public page tells one evening at a made-up restaurant as you scroll, in a 3D model built in code with Three.js. Visitors can try a booking on the floor plan without an account.",
+          "The words appear first and the 3D room is an extra: devices without 3D, slow devices and visitors saving data get a flat floor plan instead. The model stops drawing off screen, has a pause button and holds still for people who ask their device to reduce motion. The page doesn’t load Firebase at all."
+        ]
+      },
+      {
+        "title": "What’s not in it yet",
+        "body": [
+          "It runs on Firebase’s free plan, so there are no confirmation emails or reminders yet, which need the paid plan. Notifications arrive only while the site is open in a tab. Each owner has one restaurant and there are no staff accounts."
+        ]
+      }
+    ],
+    "features": [
+      "A live floor plan: new, changed and cancelled bookings appear without a refresh",
+      "Guests choose their own table, then change or cancel it themselves",
+      "Double bookings refused by the database rules, and tested with simultaneous bookings",
+      "A room designer for the owner’s real room: tables, areas and fixtures",
+      "Eight booking-page styles, plus the owner’s own colours and typeface",
+      "A booking link and QR code for each restaurant",
+      "Sign-in with Google or email, with separate customer and owner accounts"
+    ],
+    "technologies_used": [
+      "React",
+      "TypeScript",
+      "Firebase",
+      "Three.js",
+      "Tailwind CSS",
+      "Vite"
+    ]
+  },
+  {
     "slug": "the-big-bad-wolf",
     "updated": "2026-12-13",
     "built": "2026-11",

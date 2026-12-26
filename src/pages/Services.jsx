@@ -21,6 +21,11 @@ const offers = [
     example: "guido-the-goose",
   },
   {
+    title: "Table bookings",
+    text: "Guests pick a time and a table on your floor plan, and the booking appears on your screen at once. Two guests can never get the same table, and guests change or cancel without calling.",
+    example: "table-booking",
+  },
+  {
     title: "Links to the delivery apps you use",
     text: "Every branch gets its own buttons for apps like Foody and Wolt, plus directions in Google Maps.",
     example: "the-big-bad-wolf",
@@ -52,6 +57,7 @@ const offers = [
 ];
 
 const projectNames = {
+  "table-booking": "Table Booking",
   "the-big-bad-wolf": "The Big Bad Wolf",
   "guido-the-goose": "Guido & The Goose",
 };

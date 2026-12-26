@@ -152,9 +152,9 @@ const pages = {
     nodes: [PITCH_VIDEO],
   },
   "/projects": {
-    title: "Projects | Restaurant Website Concepts by Minhajul Hasan",
+    title: "Projects | Restaurant Websites & Apps by Minhajul Hasan",
     description:
-      "Two live concept websites for restaurants in Cyprus: a four-branch souvlaki bar with Foody and Wolt ordering, and a Nicosia pizzeria with WhatsApp ordering.",
+      "A table booking app with a live floor plan, plus concept websites for a four-branch souvlaki bar and a Nicosia pizzeria in Cyprus. All three are live.",
     updated: latest("2026-12-13", lastProjectUpdate),
     pageType: "CollectionPage",
     crumbs: [["Projects", "/projects"]],
@@ -175,7 +175,7 @@ const pages = {
     title: "About Minhajul Hasan | Full-stack Developer",
     description:
       "Minhajul Hasan is a full-stack developer in Bangladesh who builds websites for restaurants and small businesses, working remotely with clients in the UK, Europe, the US, Canada and Australia.",
-    updated: "2026-12-13",
+    updated: "2026-12-27",
     pageType: "ProfilePage",
     crumbs: [["About", "/about-me"]],
     page: {
@@ -187,7 +187,7 @@ const pages = {
     title: "Skills | Minhajul Hasan, Full-stack Developer",
     description:
       "The tools Minhajul Hasan builds with: React, Astro, Tailwind CSS, Node.js, Express, Ruby on Rails, MongoDB, Firebase, Claude Code and more.",
-    updated: "2026-12-12",
+    updated: "2026-12-27",
     pageType: "WebPage",
     crumbs: [["Skills", "/skills"]],
     page: { about: { "@id": PERSON_ID } },
@@ -196,7 +196,7 @@ const pages = {
     title: "Websites for Restaurants, Cafés & Small Businesses | Minhajul Hasan",
     description:
       "Websites for restaurants, cafés, bakeries, takeaways, bars and other small businesses: menus, WhatsApp and delivery-app ordering, opening hours, two languages and local search.",
-    updated: "2026-12-15",
+    updated: "2026-12-27",
     pageType: "WebPage",
     crumbs: [["Services", "/services"]],
     page: {

@@ -23,7 +23,7 @@ Success: a visitor from either audience can tell what he builds, see working pro
 
 A full-stack developer in Bangladesh who builds websites for restaurants, cafés and small local businesses: menus, opening hours, WhatsApp or delivery-app ordering, two languages and local search. He also builds full-stack web apps (React, Node.js, Express, MongoDB, Ruby on Rails) when a project needs accounts, payments or a database. He came to web development from an electrical engineering diploma.
 
-The niche is the differentiator (owner-confirmed). Its proof is the two Cyprus concept sites; do not claim restaurant clients beyond them.
+The niche is the differentiator (owner-confirmed). Its proof is the two Cyprus concept sites and the table booking app (added Dec 2026; a concept whose restaurants are made up, source in `~/Documents/Projects/Personal Projects for Portfolio/table-booking`); do not claim restaurant clients.
 
 ## Operating Context
 

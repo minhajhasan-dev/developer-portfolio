@@ -18,7 +18,7 @@
       ["MongoDB", "Using MongoDB for scalable databases on the backend."],
       ["Ruby on Rails", "Building full-stack web applications with Ruby on Rails."],
       ["REST APIs", "Designing clear endpoints that connect React frontends to the database."],
-      ["Firebase", "Authentication and hosting for full-stack web apps."]
+      ["Firebase", "Firestore with live updates and security rules, authentication and hosting for full-stack web apps."]
     ]
   },
   {

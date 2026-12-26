@@ -12,11 +12,13 @@ const facts = [
     "What I build",
     <>
       Websites that put the practical facts first: the menu, the opening
-      hours, where you are and how to order. My two most recent projects are
-      concept sites for restaurants in Cyprus, built as pitches:{" "}
+      hours, where you are and how to order. My newest project is a{" "}
+      {caseLink("table-booking", "table booking app")} with a live floor plan,
+      where the database itself refuses double bookings. Before it I built two
+      concept sites for restaurants in Cyprus, as pitches:{" "}
       {caseLink("the-big-bad-wolf", "The Big Bad Wolf")}, a souvlaki bar with
       four branches, and {caseLink("guido-the-goose", "Guido & The Goose")}, a
-      wood-fired pizzeria in Nicosia. Both are live, in English and Greek.
+      wood-fired pizzeria in Nicosia. All three are live.
     </>,
   ],
   [
