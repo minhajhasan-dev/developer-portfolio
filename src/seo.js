@@ -154,7 +154,7 @@ const pages = {
   "/projects": {
     title: "Projects | Small Business Websites & Apps by Minhajul Hasan",
     description:
-      "Live concept projects: a guesthouse website with a 3D day, a table booking app, and websites for a souvlaki bar and a pizzeria in Cyprus.",
+      "Live concept projects: a quote and invoice app, a guesthouse website, a table booking app, and websites for a souvlaki bar and a pizzeria in Cyprus.",
     updated: latest("2026-12-13", lastProjectUpdate),
     pageType: "CollectionPage",
     crumbs: [["Projects", "/projects"]],
@@ -175,7 +175,7 @@ const pages = {
     title: "About Minhajul Hasan | Full-stack Developer",
     description:
       "Minhajul Hasan is a full-stack developer in Bangladesh who builds websites for restaurants and small businesses, working remotely with clients in the UK, Europe, the US, Canada and Australia.",
-    updated: "2026-12-27",
+    updated: "2026-12-28",
     pageType: "ProfilePage",
     crumbs: [["About", "/about-me"]],
     page: {

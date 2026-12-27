@@ -1,5 +1,75 @@
 [
   {
+    "slug": "fairhand",
+    "updated": "2026-12-28",
+    "built": "2026-12",
+    "project_name": "Fairhand",
+    "seo_title": "Quote and Invoice App for Tradespeople | Minhajul Hasan",
+    "image": "/work/fairhand.webp",
+    "image_alt": "Home page of the Fairhand web app: the headline “Quotes your customers can say yes to” beside a 3D phone showing a plumber’s new quote, with four priced lines and a total of £403.20",
+    "live_link": "https://secret-coriss-minhajhasan117-d167a5de.cloud.mistral.run/",
+    "github_link": "https://github.com/minhajhasan-dev/fairhand",
+    "type": "Concept web app",
+    "description": "A quote and invoice web app for tradespeople. A plumber writes a quote on their phone and sends a link. When the customer accepts, the quote becomes an invoice, with nothing typed twice.",
+    "sections": [
+      {
+        "title": "Why I built it",
+        "body": [
+          "A small trade business often writes its quotes in the evening, on paper or in a word processor. The customer replies by text, and the same details get typed again for the invoice.",
+          "I built this to show a full-stack Rails app that handles money. It’s a concept: the businesses and people in it are made up, and no working business uses it."
+        ]
+      },
+      {
+        "title": "How it works",
+        "body": [
+          "It works like the duplicate pad many tradespeople know: a white quote, with a copy underneath that becomes the invoice. The owner adds a customer and priced lines, and the total updates as they type.",
+          "The customer opens the link, reads the quote and accepts or declines it, with no account. Accepting raises the invoice at once. An overview shows what is owed, overdue and waiting, and quotes and invoices can be saved as PDFs.",
+          "Each business sets its own currency, timezone, tax name and rates, days to pay and 12 or 24-hour clock."
+        ]
+      },
+      {
+        "title": "A yes that can’t be changed",
+        "body": [
+          "An accepted quote is a record of what was agreed, so hiding the edit button isn’t enough. The database itself refuses any change to an answered quote or its lines, whatever the app asks. A change means a new quote.",
+          "The customer also accepts exactly what they saw. If the owner edits the quote while it’s open on the customer’s screen, the customer is asked to read it again. And if they tap twice, they still get one invoice, which an automated test checks with two taps at the same moment."
+        ]
+      },
+      {
+        "title": "Money without rounding surprises",
+        "body": [
+          "Computers can’t store most decimal amounts exactly, so prices are kept as whole pence or cents. Tax is worked out once for each rate, not line by line, so small roundings don’t add up."
+        ]
+      },
+      {
+        "title": "The landing page",
+        "body": [
+          "As you scroll, a quote lifts off a 3D phone as paper, gets stamped and turns into an invoice. The models are built in code with Three.js. Still pictures show first, and people who ask their device to reduce motion keep those and never download the 3D."
+        ]
+      },
+      {
+        "title": "What’s not in it",
+        "body": [
+          "There’s no sign-in: each visitor gets a private demo business, which is deleted after seven days without use. It doesn’t send email or take payments, so the owner shares the link themselves and marks invoices as paid. An accountant should check the tax rounding for each country before real use."
+        ]
+      }
+    ],
+    "features": [
+      "Quotes with priced lines and a total that updates as you type",
+      "A link where the customer accepts or declines without an account",
+      "An invoice raised the moment a quote is accepted",
+      "Accepted quotes locked by the database itself",
+      "PDF quotes and invoices, and an overview of what’s owed and overdue",
+      "Currency, timezone, tax and days to pay set for each business"
+    ],
+    "technologies_used": [
+      "Ruby on Rails",
+      "PostgreSQL",
+      "Hotwire",
+      "Tailwind CSS",
+      "Three.js"
+    ]
+  },
+  {
     "slug": "larkrigg-halt",
     "updated": "2026-12-27",
     "built": "2026-12",
