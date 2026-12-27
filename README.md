@@ -5,7 +5,7 @@ The website of **Minhajul Hasan**, a full-stack developer in Bangladesh who buil
 **Live site:** https://minhajhasan.com
 
 - [Services](https://minhajhasan.com/services): what goes into a restaurant or small business website
-- [Projects](https://minhajhasan.com/projects): two concept websites for restaurants in Cyprus, with case studies
+- [Projects](https://minhajhasan.com/projects): concept websites and a table booking app, with case studies
 - [Writing](https://minhajhasan.com/writing): how the ordering, opening hours and other features are built
 - [Resume](https://minhajhasan.com/resume)
 
