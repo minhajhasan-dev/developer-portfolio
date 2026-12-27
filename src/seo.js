@@ -152,9 +152,9 @@ const pages = {
     nodes: [PITCH_VIDEO],
   },
   "/projects": {
-    title: "Projects | Restaurant Websites & Apps by Minhajul Hasan",
+    title: "Projects | Small Business Websites & Apps by Minhajul Hasan",
     description:
-      "A table booking app with a live floor plan, plus concept websites for a four-branch souvlaki bar and a Nicosia pizzeria in Cyprus. All three are live.",
+      "Live concept projects: a guesthouse website with a 3D day, a table booking app, and websites for a souvlaki bar and a pizzeria in Cyprus.",
     updated: latest("2026-12-13", lastProjectUpdate),
     pageType: "CollectionPage",
     crumbs: [["Projects", "/projects"]],

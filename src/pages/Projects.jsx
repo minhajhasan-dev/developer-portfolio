@@ -13,11 +13,11 @@ const Projects = () => {
         </span>
       </h1>
         <p className="dim measure enter mt-6 text-lg" style={{ "--d": "120ms" }}>
-          A table booking app with a live floor plan, and two concept
-          websites for restaurants in Cyprus, all live on the web. The booking
-          app’s restaurants are made up, and the two websites are pitches to
-          real restaurants, not their official sites. Hover over a project, or
-          scroll to it, to bring it into colour.
+          A guesthouse website, a table booking app and two restaurant
+          websites, all live on the web. All are concepts: the guesthouse and
+          the app’s restaurants are made up, and the restaurant websites are
+          pitches to real restaurants in Cyprus, not their official sites.
+          Hover over a project, or scroll to it, to bring it into colour.
         </p>
       </header>
 

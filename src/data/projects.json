@@ -1,5 +1,67 @@
 [
   {
+    "slug": "larkrigg-halt",
+    "updated": "2026-12-27",
+    "built": "2026-12",
+    "project_name": "Larkrigg Halt",
+    "seo_title": "Guesthouse Website with a 3D Day in the Life | Minhajul Hasan",
+    "image": "/work/larkrigg-halt.webp",
+    "image_alt": "Home page of the Larkrigg Halt website at 06:40: a stone country station and signal box in the morning mist, with a station clock and the hours of the day down the side",
+    "live_link": "https://larkrigg-halt.netlify.app/",
+    "github_link": "https://github.com/minhajhasan-dev/larkrigg-halt",
+    "type": "Concept website",
+    "description": "A concept website for a four-room guesthouse in an old country station. Scrolling takes you through one day there in a 3D model of the place, from misty morning to starlight.",
+    "sections": [
+      {
+        "title": "Why I built it",
+        "body": [
+          "People choose a small guesthouse for how it feels to be there. A slideshow and a booking button don’t show that, and the things guests need to know, such as the steps or the weak phone signal, often come out later.",
+          "It’s a concept: the guesthouse, its rooms, its prices and the places nearby are made up."
+        ]
+      },
+      {
+        "title": "A day at the station",
+        "body": [
+          "The landing page is set over one day. As you scroll, a station clock moves from 06:40 to 22:00 and a 3D model of the station goes from mist to breakfast, sunset and stars.",
+          "There are four rooms, each with its price, its size and an honest “before you choose it” note. The local guide is drawn as a railway line, nearest place first, with a filter for rainy days. The enquiry form explains mistakes beside the answer, and a WhatsApp message writes itself."
+        ]
+      },
+      {
+        "title": "3D without the wait",
+        "body": [
+          "3D pages are often slow, and a guesthouse’s visitors are on phones. So the words, the buttons and a still picture arrive first. The model loads afterwards and is built in short bursts, so taps and scrolls still get an answer. That change took blocking time on the home page from 490 ms to 60 ms.",
+          "The same code draws the live scene and the still pictures. If a device has no 3D, asks for less motion or data, or can’t keep up, it gets the stills, and they match. The bedrooms are pictures drawn from the model too, because their soft light would be too slow to work out in a visitor’s browser."
+        ]
+      },
+      {
+        "title": "Built to be reused",
+        "body": [
+          "The name, currency, timezone, 12 or 24-hour clock, miles or kilometres and WhatsApp number live in one settings file, so the design could serve a guesthouse in Vermont as well as one in Yorkshire."
+        ]
+      },
+      {
+        "title": "What’s not in it",
+        "body": [
+          "Every picture is drawn from the 3D model, so a real guesthouse would want photos of its rooms. Enquiries aren’t sent anywhere, and the form says so. There is no live availability or online payment."
+        ]
+      }
+    ],
+    "features": [
+      "A day told by scrolling, from 06:40 to 22:00, in a 3D model built with Three.js",
+      "Still pictures from the same model for devices without 3D or asking for less motion or data",
+      "Four rooms with prices, sizes and their drawbacks said out loud",
+      "A local guide drawn as a railway line, with a rainy-day filter",
+      "An enquiry form and a ready-written WhatsApp message",
+      "Currency, timezone, clock and distance units set in one file"
+    ],
+    "technologies_used": [
+      "Astro",
+      "Three.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ]
+  },
+  {
     "slug": "table-booking",
     "updated": "2026-12-27",
     "built": "2026-12",
