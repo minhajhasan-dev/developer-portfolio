@@ -13,14 +13,16 @@ const facts = [
     <>
       Websites that put the practical facts first: the menu, the opening
       hours, where you are and how to order. My newest project is{" "}
+      {caseLink("fairhand", "Fairhand")}, a concept app for tradespeople that
+      turns an accepted quote into an invoice. Before it came{" "}
       {caseLink("larkrigg-halt", "Larkrigg Halt")}, a concept website for a
-      guesthouse that takes you through a day there in 3D. Before it came a{" "}
+      guesthouse that takes you through a day there in 3D, a{" "}
       {caseLink("table-booking", "table booking app")} with a live floor plan,
       where the database itself refuses double bookings, and two
       concept sites for restaurants in Cyprus, as pitches:{" "}
       {caseLink("the-big-bad-wolf", "The Big Bad Wolf")}, a souvlaki bar with
       four branches, and {caseLink("guido-the-goose", "Guido & The Goose")}, a
-      wood-fired pizzeria in Nicosia. All four are live.
+      wood-fired pizzeria in Nicosia. All five are live.
     </>,
   ],
   [

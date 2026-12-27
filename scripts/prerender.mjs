@@ -68,7 +68,7 @@ write(
 
 > ${getSeo("/").description}
 
-Minhajul Hasan is a full-stack developer in Bangladesh. He builds websites for restaurants, cafés, bakeries, takeaways, bars and other small local businesses: menus, opening hours, WhatsApp or delivery-app ordering, two languages and local search. He also builds full-stack web apps with React, Node.js, Express, MongoDB or Ruby on Rails. He works remotely with clients in the UK, Europe, the US, Canada and Australia. His projects shown here are concepts, not client work: a website for a made-up guesthouse, a table booking app with a live floor plan, whose restaurants are made up, and two websites built as pitches to restaurants in Cyprus.
+Minhajul Hasan is a full-stack developer in Bangladesh. He builds websites for restaurants, cafés, bakeries, takeaways, bars and other small local businesses: menus, opening hours, WhatsApp or delivery-app ordering, two languages and local search. He also builds full-stack web apps with React, Node.js, Express, MongoDB or Ruby on Rails. He works remotely with clients in the UK, Europe, the US, Canada and Australia. His projects shown here are concepts, not client work: a quote and invoice app for tradespeople, a website for a made-up guesthouse, a table booking app with a live floor plan, whose restaurants are made up, and two websites built as pitches to restaurants in Cyprus.
 
 ## Hire or contact
 
