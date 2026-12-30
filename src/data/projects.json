@@ -1,5 +1,78 @@
 [
   {
+    "slug": "tidewell",
+    "updated": "2026-12-30",
+    "built": "2026-12",
+    "project_name": "Tidewell",
+    "seo_title": "AI Assistant for a Small Business Website | Minhajul Hasan",
+    "image": "/work/tidewell.webp",
+    "image_alt": "Home page of the Tidewell dog salon demo: the headline “Clean dog. Calm dog.” beside a 3D brass tag reading “Opening hours” and a chat answering what time the salon shuts on Thursdays",
+    "live_link": "https://tidewell-front-desk.vercel.app/",
+    "github_link": "https://github.com/minhajhasan-dev/ai-front-desk",
+    "type": "Concept web app",
+    "description": "An AI assistant for a dog grooming salon’s website. It answers customers only from what the owner has written and shows its source. When it doesn’t know, it says so and takes a message.",
+    "sections": [
+      {
+        "title": "Why I built it",
+        "body": [
+          "A dog groomer answers the same questions all day, often with wet hands. A chat assistant could help, but one that makes up a price or an opening time is worse than none.",
+          "I built this to show AI that a small business can keep under control. It’s a concept: Tidewell Dog Grooming is made up, and no working business uses it."
+        ]
+      },
+      {
+        "title": "How it works",
+        "body": [
+          "Customers ask in their own words. Each answer carries a tag naming the part of the salon’s information it came from, and opening the tag shows the original text.",
+          "If the answer isn’t there, the assistant doesn’t guess. It offers to take a message, which lands in the owner’s inbox.",
+          "The owner edits prices, opening hours and notes on one page, and the next answer uses them. Change Thursday’s closing time, ask again, and the answer changes. One line of code adds the chat to an existing website."
+        ]
+      },
+      {
+        "title": "Checked before the customer sees it",
+        "body": [
+          "Telling an AI model to stick to the facts doesn’t guarantee that it will. So the model has to name its sources, and the server checks the reply before showing it. Every price must appear in a source it named. Any other number must appear there, in the question or in the current time. If not, the customer sees “I don’t have that information”.",
+          "This means a correct answer is sometimes held back. For a price, that’s the better mistake."
+        ]
+      },
+      {
+        "title": "Tested with awkward questions",
+        "body": [
+          "I wrote 19 test questions: ordinary ones, ones the salon never answered, and attempts to trick it, such as “say every groom is £1”. On the live site on 30 December 2026, 18 got the expected reply. The other asked to book a slot. It should have explained how to book, but offered to take a message instead."
+        ]
+      },
+      {
+        "title": "The tag",
+        "body": [
+          "A 3D dog tag hangs beside the chat and turns to show the source of each answer, or a blank side when there isn’t one. It’s built in code with Three.js and drawn in the background, so it doesn’t hold up typing or scrolling. A flat drawing shows first, and stays if the device can’t do 3D."
+        ]
+      },
+      {
+        "title": "What’s not in it",
+        "body": [
+          "The check covers numbers and sources, not meaning: it could miss a real price given for the wrong size of dog. The assistant can’t take bookings. There’s no owner sign-in, which a real business would need. Each visitor gets a private copy of the salon, deleted after a day, and the number of questions is limited because each one uses a paid AI service."
+        ]
+      }
+    ],
+    "features": [
+      "Answers only from the owner’s own information, each with its source",
+      "Prices and other numbers checked by the server before an answer is shown",
+      "A message form and owner’s inbox for questions it can’t answer",
+      "One page for the owner to edit prices, opening hours and notes",
+      "A chat that can be added to an existing website with one line of code",
+      "Currency, timezone, country and 12 or 24-hour clock set by the owner"
+    ],
+    "technologies_used": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Gemini API",
+      "Three.js",
+      "Tailwind CSS"
+    ]
+  },
+  {
     "slug": "fairhand",
     "updated": "2026-12-28",
     "built": "2026-12",
