@@ -13,9 +13,10 @@ const Projects = () => {
         </span>
       </h1>
         <p className="dim measure enter mt-6 text-lg" style={{ "--d": "120ms" }}>
-          A quote and invoice app, a guesthouse website, a table booking app
-          and two restaurant websites, all live on the web. All are concepts:
-          the businesses in the first three are made up, and the restaurant
+          An AI assistant for a dog salon, a quote and invoice app, a
+          guesthouse website, a table booking app and two restaurant websites,
+          all live on the web. All are concepts: the businesses in the first
+          four are made up, and the restaurant
           websites are pitches to real restaurants in Cyprus, not their
           official sites.
           Hover over a project, or scroll to it, to bring it into colour.
