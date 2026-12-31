@@ -1,5 +1,69 @@
 [
   {
+    "slug": "gol-and-glow",
+    "updated": "2026-12-31",
+    "built": "2026-12",
+    "project_name": "Gol & Glow Boutique",
+    "seo_title": "Gol & Glow: Boutique Website Concept | Minhajul Hasan",
+    "image": "/work/gol-and-glow.webp",
+    "image_alt": "Home page of the concept website for Gol & Glow Boutique: the headline “Little details, big happiness” beside a 3D pink rose hair clip with dotted tulle and an orange ribbon, inside a gold ring edged with pearls",
+    "live_link": "https://golandglow.netlify.app/",
+    "type": "Concept website",
+    "location": "Sandy Springs, Georgia, USA",
+    "description": "A concept website for Gol & Glow Boutique, which sells handmade children’s hair accessories, candles and spices in Sandy Springs, Georgia. A 3D rose clip comes apart as you scroll, and customers are sent to Facebook to order.",
+    "sections": [
+      {
+        "title": "Why I built it",
+        "body": [
+          "Gol & Glow Boutique is a real shop that makes hair clips, bows, headbands and scrunchies for little girls, and sells candles and spices too. I built this site to show what its website could be. The shop didn’t commission it, and it isn’t their official website.",
+          "It’s a one-page shop window, not an online store. It shows the pieces up close, then sends people to Facebook to ask about prices and what’s ready."
+        ]
+      },
+      {
+        "title": "A clip you can take apart",
+        "body": [
+          "The page opens on a rose clip in 3D that you can drag to turn. Scroll down and it separates into its three layers, each with a label: the rose, the dotted tulle and the ribbon-wrapped clip.",
+          "Choose an orange, black or yellow ribbon and the 3D clip changes with it. Further down, a candle lights as the page darkens around it. The models are built in code with Three.js, so there are no 3D files to download."
+        ]
+      },
+      {
+        "title": "Ordering by message",
+        "body": [
+          "There’s no basket or checkout. Once you’ve chosen a ribbon, one button copies a ready-written message that names the color and asks for the price, to paste into Facebook. If the browser blocks copying, the message appears on the page instead.",
+          "Three short steps near the end explain the rest: pick a piece, send a message, and get a reply with the price and how it will reach you."
+        ]
+      },
+      {
+        "title": "One file, with a fallback",
+        "body": [
+          "The photos, fonts, styles and 3D code are all packed into a single HTML file, about 1.5 MB before compression. There’s no server or database to run.",
+          "If a device can’t show 3D, a photo of the clip takes its place and the rest of the page still works. For visitors who ask for less motion, the idle movement is switched off."
+        ]
+      },
+      {
+        "title": "What’s not in it",
+        "body": [
+          "The site doesn’t show prices or stock, and it can’t take payment: those are settled in the Facebook conversation. The ribbon picker covers the rose clip only, and the other pieces are shown as photos."
+        ]
+      }
+    ],
+    "features": [
+      "A 3D rose clip that turns when dragged and separates into layers on scroll",
+      "A choice of three ribbon colors, shown on the 3D clip",
+      "A ready-written message to copy and send on Facebook",
+      "A photo gallery of clips, bows, scrunchies and headbands",
+      "A 3D candle that lights as you scroll",
+      "A photo in place of the 3D clip on devices that can’t show it"
+    ],
+    "technologies_used": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Three.js",
+      "Netlify"
+    ]
+  },
+  {
     "slug": "tidewell",
     "updated": "2026-12-30",
     "built": "2026-12",
