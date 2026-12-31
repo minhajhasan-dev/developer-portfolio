@@ -1,5 +1,75 @@
 [
   {
+    "slug": "odd-kettle",
+    "updated": "2026-12-31",
+    "built": "2026-12",
+    "project_name": "Odd Kettle",
+    "seo_title": "Odd Kettle: Coffee Shop Concept | Minhajul Hasan",
+    "image": "/work/odd-kettle.webp",
+    "image_alt": "Coffee page in Odd Kettle: a 3D plum-coloured bag labelled Plum Job, with coffee beans around it, beside its tasting notes, three grind choices and an Add to basket button",
+    "live_link": "https://odd-kettle.vercel.app",
+    "github_link": "https://github.com/minhajhasan-dev/odd-kettle",
+    "type": "Concept online shop",
+    "description": "A concept online shop for a made-up coffee roastery. Three questions lead to one bag of coffee, and you can buy it through Stripe’s test checkout, so no real money moves.",
+    "sections": [
+      {
+        "title": "Why I built it",
+        "body": [
+          "A small roaster’s online shop has to do two jobs: help someone choose a coffee, then take the order without getting it wrong. I built Odd Kettle to work through both.",
+          "The roastery is made up. No coffee is sold and no money moves."
+        ]
+      },
+      {
+        "title": "Three questions, one bag",
+        "body": [
+          "The home page asks how you take your coffee, what sounds good and how big it should taste. A 3D bag changes to the leading match as you answer, and any answer can be changed from the sentence your choices build.",
+          "If you would rather browse, all six coffees are on the same page, laid out as stripes, bags or a list."
+        ]
+      },
+      {
+        "title": "A bag is never sold twice",
+        "body": [
+          "Pressing Pay holds your bags. Taking the stock and recording the order happen in one database update, so if there aren’t enough bags, neither happens. A test sends 20 buyers after the last 3 bags.",
+          "Leave the payment page and the bags go back on the shelf."
+        ]
+      },
+      {
+        "title": "Paying without surprises",
+        "body": [
+          "Card details are typed on Stripe’s own page and never reach the shop’s server. Prices come from the server too: the browser only says which coffee, which grind and how many.",
+          "A payment message can arrive twice, late or out of order. Each one only moves an order that is still waiting, so a repeat changes nothing. The order page also asks Stripe directly, because the customer is often back before the message is."
+        ]
+      },
+      {
+        "title": "What’s not in it yet",
+        "body": [
+          "Subscriptions and an owner’s page for managing orders aren’t built. Stripe’s messages to the server are covered by tests, but I haven’t yet confirmed a real delivery to the live site.",
+          "Each visitor gets a private copy of the shop for one day, so one person can’t sell out another’s demo."
+        ]
+      }
+    ],
+    "features": [
+      "A three-question taste finder that leads to one coffee",
+      "A 3D coffee bag drawn in code, with a flat drawing if 3D isn’t available",
+      "A choice of whole beans, filter or espresso grind",
+      "A basket with live stock levels and free delivery over A$60",
+      "Stripe Checkout in test mode",
+      "Stock held while someone pays, and returned if they don’t"
+    ],
+    "technologies_used": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Stripe",
+      "Three.js",
+      "Vercel"
+    ]
+  },
+  {
     "slug": "gol-and-glow",
     "updated": "2026-12-31",
     "built": "2026-12",
