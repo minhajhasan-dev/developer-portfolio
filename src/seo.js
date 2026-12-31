@@ -154,7 +154,7 @@ const pages = {
   "/projects": {
     title: "Projects | Small Business Websites & Apps by Minhajul Hasan",
     description:
-      "Live concept projects: a boutique website, an AI assistant, a quote and invoice app, a guesthouse website, a table booking app and two restaurant websites.",
+      "Live concept projects: a coffee shop, a boutique website, an AI assistant, quoting and booking apps, a guesthouse site and two restaurant sites.",
     updated: latest("2026-12-13", lastProjectUpdate),
     pageType: "CollectionPage",
     crumbs: [["Projects", "/projects"]],
